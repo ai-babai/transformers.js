@@ -1,0 +1,214 @@
+{
+  "details": [
+    {
+      "file": "packages/transformers/src/models/models.js",
+      "covered": 0,
+      "total": 0,
+      "uncovered": []
+    },
+    {
+      "file": "packages/transformers/src/models/processors.js",
+      "covered": 0,
+      "total": 0,
+      "uncovered": []
+    },
+    {
+      "file": "packages/transformers/src/models/registry.js",
+      "covered": 1,
+      "total": 1,
+      "uncovered": []
+    },
+    {
+      "file": "packages/transformers/src/models/sam3/modeling_sam3.js",
+      "covered": 8,
+      "total": 8,
+      "uncovered": []
+    },
+    {
+      "file": "packages/transformers/src/models/sam3/processing_sam3.js",
+      "covered": 30,
+      "total": 30,
+      "uncovered": []
+    },
+    {
+      "file": "packages/transformers/src/models/session_config.js",
+      "covered": 1,
+      "total": 1,
+      "uncovered": []
+    }
+  ],
+  "functions": [
+    {
+      "file": "packages/transformers/src/models/sam3/modeling_sam3.js",
+      "line": 27,
+      "name": "Async method 'get_image_features'",
+      "cc": 1,
+      "cognitive": 0,
+      "hits": 1,
+      "total": 1,
+      "crap": 1
+    },
+    {
+      "file": "packages/transformers/src/models/sam3/modeling_sam3.js",
+      "line": 38,
+      "name": "Async method 'get_text_features'",
+      "cc": 1,
+      "cognitive": 0,
+      "hits": 2,
+      "total": 2,
+      "crap": 1
+    },
+    {
+      "file": "packages/transformers/src/models/sam3/modeling_sam3.js",
+      "line": 53,
+      "name": "Async method 'forward'",
+      "cc": 3,
+      "cognitive": 0,
+      "hits": 5,
+      "total": 5,
+      "crap": 3
+    },
+    {
+      "file": "packages/transformers/src/models/sam3/processing_sam3.js",
+      "line": 24,
+      "name": "Async method '_call'",
+      "cc": 6,
+      "cognitive": 3,
+      "hits": 7,
+      "total": 7,
+      "crap": 6
+    },
+    {
+      "file": "packages/transformers/src/models/sam3/processing_sam3.js",
+      "line": 27,
+      "name": "Arrow function",
+      "cc": 2,
+      "cognitive": 0,
+      "hits": 1,
+      "total": 1,
+      "crap": 2
+    },
+    {
+      "file": "packages/transformers/src/models/sam3/processing_sam3.js",
+      "line": 46,
+      "name": "Method 'post_process_instance_segmentation'",
+      "cc": 7,
+      "cognitive": 2,
+      "hits": 21,
+      "total": 21,
+      "crap": 7
+    },
+    {
+      "file": "packages/transformers/src/models/sam3/processing_sam3.js",
+      "line": 56,
+      "name": "Arrow function",
+      "cc": 6,
+      "cognitive": 7,
+      "hits": 14,
+      "total": 14,
+      "crap": 6
+    },
+    {
+      "file": "packages/transformers/src/models/sam3/processing_sam3.js",
+      "line": 66,
+      "name": "Arrow function",
+      "cc": 1,
+      "cognitive": 0,
+      "hits": 1,
+      "total": 1,
+      "crap": 1
+    },
+    {
+      "file": "packages/transformers/src/models/session_config.js",
+      "line": 59,
+      "name": "Method 'sessions'",
+      "cc": 1,
+      "cognitive": 0,
+      "hits": 1,
+      "total": 1,
+      "crap": 1
+    }
+  ],
+  "base": "2a09d83217d4416a1e66206e023f2d26f970c965",
+  "candidate": "b5b0986e4f296fa5d0f4c80d3c3cd09fcfae8cbe",
+  "coverage": "Istanbul statement-start lines in the production JS diff. Includes direct inference, cached features, validation failures and postprocessing.",
+  "complexity": "ESLint complexity and SonarJS S3776. CRAP uses line coverage of each changed function.",
+  "modulesBefore": 461,
+  "modulesAfter": 463,
+  "staticEdgesBefore": 1325,
+  "staticEdgesAfter": 1334,
+  "unchangedCyclicComponents": [
+    [
+      "ops/registry.js",
+      "utils/tensor.js"
+    ],
+    [
+      "models/auto/tokenization_auto.js",
+      "models/tokenizers.js"
+    ],
+    [
+      "models/modeling_utils.js",
+      "utils/model_registry/get_model_files.js",
+      "utils/model_registry/resolve_model_type.js"
+    ]
+  ],
+  "properties": {
+    "cases": 96,
+    "images": 192,
+    "masks": 256,
+    "noMatches": 83
+  },
+  "mutations": [
+    {
+      "name": "ignore presence",
+      "status": "killed",
+      "observed": "AssertionError [ERR_ASSERTION]: count case 0 / image 0"
+    },
+    {
+      "name": "include score equal to threshold",
+      "status": "killed",
+      "observed": "AssertionError [ERR_ASSERTION]: count case 0 / image 0"
+    },
+    {
+      "name": "scale x by height",
+      "status": "killed",
+      "observed": "AssertionError [ERR_ASSERTION]: boxes case 1 / image 0"
+    },
+    {
+      "name": "use raw mask logits",
+      "status": "killed",
+      "observed": "AssertionError [ERR_ASSERTION]: masks case 1 / image 0"
+    },
+    {
+      "name": "ignore mask threshold",
+      "status": "killed",
+      "observed": "AssertionError [ERR_ASSERTION]: masks case 1 / image 0"
+    },
+    {
+      "name": "reverse detection order",
+      "status": "killed",
+      "observed": "AssertionError [ERR_ASSERTION]: score case 1 / image 0"
+    }
+  ],
+  "tracker": {
+    "model": "Sam3TrackerModel",
+    "processor": "Sam2Processor",
+    "scores": [
+      [
+        [
+          0.6794575452804565,
+          0.926853597164154,
+          0.9515264630317688
+        ]
+      ]
+    ],
+    "maskShape": [
+      1,
+      3,
+      480,
+      640
+    ],
+    "onPixels": 151346,
+    "maskSha256": "069ed1d7deb86d6e37ef13d8a2e831b3b5ad6b2f00d557d90de0c3ad35a935c2"
+  }
+}

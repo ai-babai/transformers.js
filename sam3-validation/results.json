@@ -1,0 +1,138 @@
+{
+  "sourceCommit": "b5b0986e4f296fa5d0f4c80d3c3cd09fcfae8cbe",
+  "reference": {
+    "model": "facebook/sam3",
+    "revision": "3c879f39826c281e95690f02c7821c4de09afae7",
+    "device": "CPU",
+    "dtype": "float32",
+    "torch": "2.8.0",
+    "transformers": "5.24.1"
+  },
+  "threshold": 0.5,
+  "maskThreshold": 0.5,
+  "images": [
+    {
+      "id": "cats",
+      "url": "https://huggingface.co/datasets/huggingface/documentation-images/resolve/fa1c0d01825a6ffb0b06fb82e06d4f733b152e67/coco_sample.png",
+      "sha256": "cf6f3c4befa148732c7453e0de5afab00f682427435fead2d88b07a9615cdac2",
+      "width": 640,
+      "height": 480,
+      "prompts": [
+        "cat",
+        "airplane"
+      ],
+      "cases": [
+        {
+          "prompt": "cat",
+          "referenceCount": 2,
+          "browserCount": 2,
+          "instances": [
+            {
+              "browser_index": 0,
+              "reference_index": 0,
+              "browser_box": [
+                346.3410949707031,
+                26.226497650146484,
+                639.6716918945312,
+                371.1898193359375
+              ],
+              "reference_box": [
+                347.1114501953125,
+                25.925273895263672,
+                639.29638671875,
+                370.3741455078125
+              ],
+              "box_iou": 0.9928754171054531,
+              "max_absolute_box_coordinate_error_px": 0.815673828125,
+              "mask_iou": 0.9965237745868707,
+              "browser_positive_pixels": 57082,
+              "reference_positive_pixels": 57211,
+              "browser_score": 0.9584393501281738,
+              "reference_score": 0.9665469527244568,
+              "absolute_score_error": 0.008107602596282959,
+              "referenceMask": "masks/fp32/cat-0.png",
+              "browserMask": "masks/webgpu/cat-0.png"
+            },
+            {
+              "browser_index": 1,
+              "reference_index": 1,
+              "browser_box": [
+                12.959775924682617,
+                55.423580169677734,
+                315.3646240234375,
+                473.833251953125
+              ],
+              "reference_box": [
+                12.877893447875977,
+                54.82684326171875,
+                314.87158203125,
+                473.38671875
+              ],
+              "box_iou": 0.995616803930226,
+              "max_absolute_box_coordinate_error_px": 0.5967369079589844,
+              "mask_iou": 0.9957515236941891,
+              "browser_positive_pixels": 50170,
+              "reference_positive_pixels": 50358,
+              "browser_score": 0.9699837565422058,
+              "reference_score": 0.9743022918701172,
+              "absolute_score_error": 0.004318535327911377,
+              "referenceMask": "masks/fp32/cat-1.png",
+              "browserMask": "masks/webgpu/cat-1.png"
+            }
+          ]
+        },
+        {
+          "prompt": "airplane",
+          "referenceCount": 0,
+          "browserCount": 0,
+          "instances": []
+        }
+      ]
+    },
+    {
+      "id": "truck",
+      "url": "https://huggingface.co/datasets/hf-internal-testing/sam2-fixtures/resolve/ee201e1a2ba9f944f26ab4b3219a32cf6dd27252/truck.jpg",
+      "sha256": "941715e721c8864324a1425b445ea4dde0498b995c45ddce0141a58971c6ff99",
+      "width": 1800,
+      "height": 1200,
+      "prompts": [
+        "truck"
+      ],
+      "cases": [
+        {
+          "prompt": "truck",
+          "referenceCount": 1,
+          "browserCount": 1,
+          "instances": [
+            {
+              "browser_index": 0,
+              "reference_index": 0,
+              "browser_box": [
+                86.28843688964844,
+                281.8266906738281,
+                1710.851318359375,
+                852.0767211914062
+              ],
+              "reference_box": [
+                85.58687591552734,
+                281.68756103515625,
+                1709.9322509765625,
+                850.4288330078125
+              ],
+              "box_iou": 0.9958743758801374,
+              "max_absolute_box_coordinate_error_px": 1.64788818359375,
+              "mask_iou": 0.9983465278643561,
+              "browser_positive_pixels": 640844,
+              "reference_positive_pixels": 641455,
+              "browser_score": 0.9428984522819519,
+              "reference_score": 0.9327474236488342,
+              "absolute_score_error": 0.010151028633117676,
+              "referenceMask": "masks/fp32/truck-0.png",
+              "browserMask": "masks/webgpu/truck-0.png"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

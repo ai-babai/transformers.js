@@ -1,0 +1,1071 @@
+{
+  "graphProvenance": {
+    "model": "tepirale/sam3-ONNX",
+    "revision": "ea029382b0c532f8550ddbf9183a7dae7304f754",
+    "files": {
+      "onnx/prompt_decoder_q4.onnx": {
+        "size": 27952429,
+        "sha256": "47c51d2e2c6501f153b125e2e837873a79ba5aac4b455cebeab5aaad0492de50"
+      },
+      "onnx/text_encoder_q4.onnx": {
+        "size": 393316207,
+        "sha256": "c9cceec0fc320f108d77a3cd4a083ad773e8160b36514adb99f56c24d6a16971"
+      },
+      "onnx/vision_encoder_q4.onnx": {
+        "size": 352061924,
+        "sha256": "343b19c0aadec9eda34ea06b46639886623643b60d95f97f2898acb9a5f68b40"
+      }
+    }
+  },
+  "runs": [
+    {
+      "modelId": "ai-babai/sam3-text-onnx",
+      "revision": "b7dfd822f67e204458b255bda5e98404b599f3a4",
+      "delivery": "hugging-face-hub",
+      "device": "webgpu",
+      "dtype": "q4",
+      "commit": "b5b0986e4f296fa5d0f4c80d3c3cd09fcfae8cbe",
+      "buildArtifact": "packages/transformers/dist/transformers.js",
+      "bundleSha256": "4a0a6976950a56e85bd6080e1fb09003e99b931589b6689ce6bb91f9d48bb89f",
+      "chromium": "153.0.8010.12",
+      "onnxruntimeWeb": "1.31.1",
+      "gpuArchitecture": "metal-3",
+      "cpu": "Apple M4 Pro",
+      "systemMemoryBytes": 51539607552,
+      "macos": "15.8.1",
+      "requestedWasmThreads": 4,
+      "modelClass": "Sam3Model",
+      "processorClass": "Sam3Processor",
+      "sessionConfigurations": {
+        "vision_encoder": {
+          "dtype": "q4",
+          "device": "webgpu"
+        },
+        "text_encoder": {
+          "dtype": "q4",
+          "device": "webgpu"
+        },
+        "prompt_decoder": {
+          "dtype": "q4",
+          "device": "webgpu"
+        }
+      },
+      "fixture": {
+        "sha256": "cf6f3c4befa148732c7453e0de5afab00f682427435fead2d88b07a9615cdac2",
+        "width": 640,
+        "height": 480
+      },
+      "loadMilliseconds": 270700.0200000107,
+      "pageToReadyMilliseconds": 270950.56533300004,
+      "pageToFirstResponseMilliseconds": 280892.99866700004,
+      "graphPayloadBytes": 773330560,
+      "graphResources": [
+        {
+          "file": "vision_encoder_q4.onnx",
+          "decodedBodyBytes": 352061924,
+          "encodedBytes": 352256706,
+          "hubRevision": "b7dfd822f67e204458b255bda5e98404b599f3a4",
+          "sha256": "343b19c0aadec9eda34ea06b46639886623643b60d95f97f2898acb9a5f68b40"
+        },
+        {
+          "file": "text_encoder_q4.onnx",
+          "decodedBodyBytes": 393316207,
+          "encodedBytes": 393533673,
+          "hubRevision": "b7dfd822f67e204458b255bda5e98404b599f3a4",
+          "sha256": "c9cceec0fc320f108d77a3cd4a083ad773e8160b36514adb99f56c24d6a16971"
+        },
+        {
+          "file": "prompt_decoder_q4.onnx",
+          "decodedBodyBytes": 27952429,
+          "encodedBytes": 27968415,
+          "hubRevision": "b7dfd822f67e204458b255bda5e98404b599f3a4",
+          "sha256": "47c51d2e2c6501f153b125e2e837873a79ba5aac4b455cebeab5aaad0492de50"
+        }
+      ],
+      "totalPageEncodedTransferBytes": 781722229,
+      "peakRssKiB": {
+        "sumAllChromiumProcesses": 3750496,
+        "rendererOnly": 3019152
+      },
+      "hostMemoryFreePercent": {
+        "beforeLaunch": 84,
+        "beforeLoad": 83,
+        "afterLoad": 74,
+        "afterInference": 65
+      },
+      "cases": [
+        {
+          "prompt": "cat",
+          "iteration": 1,
+          "threshold": 0.5,
+          "mask_threshold": 0.5,
+          "count": 2,
+          "boxes": [
+            [
+              346.3410949707031,
+              26.226497650146484,
+              639.6716918945312,
+              371.1898193359375
+            ],
+            [
+              12.959775924682617,
+              55.423580169677734,
+              315.3646240234375,
+              473.833251953125
+            ]
+          ],
+          "scores": [
+            0.9584393501281738,
+            0.9699837565422058
+          ],
+          "milliseconds": {
+            "preprocess": 78.62999999523163,
+            "inference": 9722.735000014305,
+            "postprocess": 19.37000000476837,
+            "request": 9820.735000014305
+          }
+        },
+        {
+          "prompt": "airplane",
+          "iteration": 1,
+          "threshold": 0.5,
+          "mask_threshold": 0.5,
+          "count": 0,
+          "boxes": [],
+          "scores": [],
+          "milliseconds": {
+            "preprocess": 103.75499999523163,
+            "inference": 7424.829999983311,
+            "postprocess": 0.19500002264976501,
+            "request": 7528.780000001192
+          }
+        }
+      ],
+      "parity": {
+        "reference": {
+          "modelId": "facebook/sam3",
+          "revision": "3c879f39826c281e95690f02c7821c4de09afae7",
+          "dtype": "float32",
+          "device": "cpu",
+          "transformers": "5.24.1",
+          "pytorch": "2.8.0"
+        },
+        "allCountsEqual": true,
+        "minimumMaskIoU": 0.9957515236941891,
+        "minimumBoxIoU": 0.9928754171054531,
+        "maxAbsoluteBoxCoordinateErrorPx": 0.815673828125,
+        "cases": [
+          {
+            "prompt": "cat",
+            "iteration": 1,
+            "browser_count": 2,
+            "reference_count": 2,
+            "unmatched_browser": [],
+            "unmatched_reference": [],
+            "pairwise_mask_iou": [
+              [
+                0.9965237745868707,
+                0
+              ],
+              [
+                0,
+                0.9957515236941891
+              ]
+            ],
+            "matches": [
+              {
+                "browser_index": 0,
+                "reference_index": 0,
+                "browser_box": [
+                  346.3410949707031,
+                  26.226497650146484,
+                  639.6716918945312,
+                  371.1898193359375
+                ],
+                "reference_box": [
+                  347.1114501953125,
+                  25.925273895263672,
+                  639.29638671875,
+                  370.3741455078125
+                ],
+                "box_iou": 0.9928754171054531,
+                "max_absolute_box_coordinate_error_px": 0.815673828125,
+                "mask_iou": 0.9965237745868707,
+                "browser_positive_pixels": 57082,
+                "reference_positive_pixels": 57211,
+                "browser_score": 0.9584393501281738,
+                "reference_score": 0.9665469527244568,
+                "absolute_score_error": 0.008107602596282959
+              },
+              {
+                "browser_index": 1,
+                "reference_index": 1,
+                "browser_box": [
+                  12.959775924682617,
+                  55.423580169677734,
+                  315.3646240234375,
+                  473.833251953125
+                ],
+                "reference_box": [
+                  12.877893447875977,
+                  54.82684326171875,
+                  314.87158203125,
+                  473.38671875
+                ],
+                "box_iou": 0.995616803930226,
+                "max_absolute_box_coordinate_error_px": 0.5967369079589844,
+                "mask_iou": 0.9957515236941891,
+                "browser_positive_pixels": 50170,
+                "reference_positive_pixels": 50358,
+                "browser_score": 0.9699837565422058,
+                "reference_score": 0.9743022918701172,
+                "absolute_score_error": 0.004318535327911377
+              }
+            ]
+          },
+          {
+            "prompt": "airplane",
+            "iteration": 1,
+            "browser_count": 0,
+            "reference_count": 0,
+            "unmatched_browser": [],
+            "unmatched_reference": [],
+            "pairwise_mask_iou": [],
+            "matches": []
+          }
+        ]
+      },
+      "allTrackedChromiumProcessesExited": true,
+      "profileRemoved": true
+    },
+    {
+      "modelId": "ai-babai/sam3-text-onnx",
+      "revision": null,
+      "delivery": "loopback",
+      "device": "webgpu",
+      "dtype": "q4",
+      "commit": "b5b0986e4f296fa5d0f4c80d3c3cd09fcfae8cbe",
+      "buildArtifact": "dev-esbuild-bundle",
+      "bundleSha256": "3ccfa388cad48a5f1c18af7eae322cd1bc60dfeef5d66f400bd0d69c20903f42",
+      "chromium": "153.0.8010.12",
+      "onnxruntimeWeb": "1.31.1",
+      "gpuArchitecture": "metal-3",
+      "cpu": "Apple M4 Pro",
+      "systemMemoryBytes": 51539607552,
+      "macos": "15.8.1",
+      "requestedWasmThreads": 4,
+      "modelClass": "Sam3Model",
+      "processorClass": "Sam3Processor",
+      "sessionConfigurations": {
+        "vision_encoder": {
+          "dtype": "q4",
+          "device": "webgpu"
+        },
+        "text_encoder": {
+          "dtype": "q4",
+          "device": "webgpu"
+        },
+        "prompt_decoder": {
+          "dtype": "q4",
+          "device": "webgpu"
+        }
+      },
+      "fixture": {
+        "sha256": "cf6f3c4befa148732c7453e0de5afab00f682427435fead2d88b07a9615cdac2",
+        "width": 640,
+        "height": 480
+      },
+      "loadMilliseconds": 5175.895000010729,
+      "pageToReadyMilliseconds": 5375.489,
+      "pageToFirstResponseMilliseconds": 11889.105000000001,
+      "graphPayloadBytes": 773330560,
+      "graphResources": [
+        {
+          "file": "vision_encoder_q4.onnx",
+          "decodedBodyBytes": 352061924,
+          "encodedBytes": 352062204
+        },
+        {
+          "file": "text_encoder_q4.onnx",
+          "decodedBodyBytes": 393316207,
+          "encodedBytes": 393316487
+        },
+        {
+          "file": "prompt_decoder_q4.onnx",
+          "decodedBodyBytes": 27952429,
+          "encodedBytes": 27952708
+        }
+      ],
+      "totalPageEncodedTransferBytes": 807957573,
+      "peakRssKiB": {
+        "sumAllChromiumProcesses": 4208560,
+        "rendererOnly": 3401056
+      },
+      "hostMemoryFreePercent": {
+        "beforeLaunch": 80,
+        "beforeLoad": 80,
+        "afterLoad": 74,
+        "afterInference": 40
+      },
+      "cases": [
+        {
+          "prompt": "cat",
+          "iteration": 1,
+          "threshold": 0.5,
+          "mask_threshold": 0.5,
+          "count": 2,
+          "boxes": [
+            [
+              346.3410949707031,
+              26.226497650146484,
+              639.6716918945312,
+              371.1898193359375
+            ],
+            [
+              12.959775924682617,
+              55.423580169677734,
+              315.3646240234375,
+              473.833251953125
+            ]
+          ],
+          "scores": [
+            0.9584393501281738,
+            0.9699837565422058
+          ],
+          "milliseconds": {
+            "preprocess": 54.50999999046326,
+            "inference": 6412.2750000059605,
+            "postprocess": 9.644999980926514,
+            "request": 6476.42999997735
+          }
+        },
+        {
+          "prompt": "airplane",
+          "iteration": 1,
+          "threshold": 0.5,
+          "mask_threshold": 0.5,
+          "count": 0,
+          "boxes": [],
+          "scores": [],
+          "milliseconds": {
+            "preprocess": 53.46500000357628,
+            "inference": 4163.039999991655,
+            "postprocess": 0.08500000834465027,
+            "request": 4216.590000003576
+          }
+        },
+        {
+          "prompt": "cat",
+          "iteration": 2,
+          "threshold": 0.5,
+          "mask_threshold": 0.5,
+          "count": 2,
+          "boxes": [
+            [
+              346.3410949707031,
+              26.226497650146484,
+              639.6716918945312,
+              371.1898193359375
+            ],
+            [
+              12.959775924682617,
+              55.423580169677734,
+              315.3646240234375,
+              473.833251953125
+            ]
+          ],
+          "scores": [
+            0.9584393501281738,
+            0.9699837565422058
+          ],
+          "milliseconds": {
+            "preprocess": 56.37999999523163,
+            "inference": 4216.139999985695,
+            "postprocess": 10.020000010728836,
+            "request": 4282.539999991655
+          }
+        },
+        {
+          "prompt": "airplane",
+          "iteration": 2,
+          "threshold": 0.5,
+          "mask_threshold": 0.5,
+          "count": 0,
+          "boxes": [],
+          "scores": [],
+          "milliseconds": {
+            "preprocess": 81.40999999642372,
+            "inference": 4977.409999996424,
+            "postprocess": 0.08500000834465027,
+            "request": 5058.905000001192
+          }
+        },
+        {
+          "prompt": "cat",
+          "iteration": 3,
+          "threshold": 0.5,
+          "mask_threshold": 0.5,
+          "count": 2,
+          "boxes": [
+            [
+              346.34100341796875,
+              26.22645378112793,
+              639.6716918945312,
+              371.1897888183594
+            ],
+            [
+              12.959480285644531,
+              55.423580169677734,
+              315.3647155761719,
+              473.8333435058594
+            ]
+          ],
+          "scores": [
+            0.9584369659423828,
+            0.9699801802635193
+          ],
+          "milliseconds": {
+            "preprocess": 65.13499999046326,
+            "inference": 5760.860000014305,
+            "postprocess": 10.53999999165535,
+            "request": 5836.534999996424
+          }
+        },
+        {
+          "prompt": "airplane",
+          "iteration": 3,
+          "threshold": 0.5,
+          "mask_threshold": 0.5,
+          "count": 0,
+          "boxes": [],
+          "scores": [],
+          "milliseconds": {
+            "preprocess": 72.17500001192093,
+            "inference": 7117.619999974966,
+            "postprocess": 0.16500002145767212,
+            "request": 7189.960000008345
+          }
+        }
+      ],
+      "parity": {
+        "reference": {
+          "modelId": "facebook/sam3",
+          "revision": "3c879f39826c281e95690f02c7821c4de09afae7",
+          "dtype": "float32",
+          "device": "cpu",
+          "transformers": "5.24.1",
+          "pytorch": "2.8.0"
+        },
+        "allCountsEqual": true,
+        "minimumMaskIoU": 0.9957515236941891,
+        "minimumBoxIoU": 0.9928753213140884,
+        "maxAbsoluteBoxCoordinateErrorPx": 0.815673828125,
+        "cases": [
+          {
+            "prompt": "cat",
+            "iteration": 1,
+            "browser_count": 2,
+            "reference_count": 2,
+            "unmatched_browser": [],
+            "unmatched_reference": [],
+            "pairwise_mask_iou": [
+              [
+                0.9965237745868707,
+                0
+              ],
+              [
+                0,
+                0.9957515236941891
+              ]
+            ],
+            "matches": [
+              {
+                "browser_index": 0,
+                "reference_index": 0,
+                "browser_box": [
+                  346.3410949707031,
+                  26.226497650146484,
+                  639.6716918945312,
+                  371.1898193359375
+                ],
+                "reference_box": [
+                  347.1114501953125,
+                  25.925273895263672,
+                  639.29638671875,
+                  370.3741455078125
+                ],
+                "box_iou": 0.9928754171054531,
+                "max_absolute_box_coordinate_error_px": 0.815673828125,
+                "mask_iou": 0.9965237745868707,
+                "browser_positive_pixels": 57082,
+                "reference_positive_pixels": 57211,
+                "browser_score": 0.9584393501281738,
+                "reference_score": 0.9665469527244568,
+                "absolute_score_error": 0.008107602596282959
+              },
+              {
+                "browser_index": 1,
+                "reference_index": 1,
+                "browser_box": [
+                  12.959775924682617,
+                  55.423580169677734,
+                  315.3646240234375,
+                  473.833251953125
+                ],
+                "reference_box": [
+                  12.877893447875977,
+                  54.82684326171875,
+                  314.87158203125,
+                  473.38671875
+                ],
+                "box_iou": 0.995616803930226,
+                "max_absolute_box_coordinate_error_px": 0.5967369079589844,
+                "mask_iou": 0.9957515236941891,
+                "browser_positive_pixels": 50170,
+                "reference_positive_pixels": 50358,
+                "browser_score": 0.9699837565422058,
+                "reference_score": 0.9743022918701172,
+                "absolute_score_error": 0.004318535327911377
+              }
+            ]
+          },
+          {
+            "prompt": "airplane",
+            "iteration": 1,
+            "browser_count": 0,
+            "reference_count": 0,
+            "unmatched_browser": [],
+            "unmatched_reference": [],
+            "pairwise_mask_iou": [],
+            "matches": []
+          },
+          {
+            "prompt": "cat",
+            "iteration": 2,
+            "browser_count": 2,
+            "reference_count": 2,
+            "unmatched_browser": [],
+            "unmatched_reference": [],
+            "pairwise_mask_iou": [
+              [
+                0.9965237745868707,
+                0
+              ],
+              [
+                0,
+                0.9957515236941891
+              ]
+            ],
+            "matches": [
+              {
+                "browser_index": 0,
+                "reference_index": 0,
+                "browser_box": [
+                  346.3410949707031,
+                  26.226497650146484,
+                  639.6716918945312,
+                  371.1898193359375
+                ],
+                "reference_box": [
+                  347.1114501953125,
+                  25.925273895263672,
+                  639.29638671875,
+                  370.3741455078125
+                ],
+                "box_iou": 0.9928754171054531,
+                "max_absolute_box_coordinate_error_px": 0.815673828125,
+                "mask_iou": 0.9965237745868707,
+                "browser_positive_pixels": 57082,
+                "reference_positive_pixels": 57211,
+                "browser_score": 0.9584393501281738,
+                "reference_score": 0.9665469527244568,
+                "absolute_score_error": 0.008107602596282959
+              },
+              {
+                "browser_index": 1,
+                "reference_index": 1,
+                "browser_box": [
+                  12.959775924682617,
+                  55.423580169677734,
+                  315.3646240234375,
+                  473.833251953125
+                ],
+                "reference_box": [
+                  12.877893447875977,
+                  54.82684326171875,
+                  314.87158203125,
+                  473.38671875
+                ],
+                "box_iou": 0.995616803930226,
+                "max_absolute_box_coordinate_error_px": 0.5967369079589844,
+                "mask_iou": 0.9957515236941891,
+                "browser_positive_pixels": 50170,
+                "reference_positive_pixels": 50358,
+                "browser_score": 0.9699837565422058,
+                "reference_score": 0.9743022918701172,
+                "absolute_score_error": 0.004318535327911377
+              }
+            ]
+          },
+          {
+            "prompt": "airplane",
+            "iteration": 2,
+            "browser_count": 0,
+            "reference_count": 0,
+            "unmatched_browser": [],
+            "unmatched_reference": [],
+            "pairwise_mask_iou": [],
+            "matches": []
+          },
+          {
+            "prompt": "cat",
+            "iteration": 3,
+            "browser_count": 2,
+            "reference_count": 2,
+            "unmatched_browser": [],
+            "unmatched_reference": [],
+            "pairwise_mask_iou": [
+              [
+                0.9965237745868707,
+                0
+              ],
+              [
+                0,
+                0.9957515236941891
+              ]
+            ],
+            "matches": [
+              {
+                "browser_index": 0,
+                "reference_index": 0,
+                "browser_box": [
+                  346.34100341796875,
+                  26.22645378112793,
+                  639.6716918945312,
+                  371.1897888183594
+                ],
+                "reference_box": [
+                  347.1114501953125,
+                  25.925273895263672,
+                  639.29638671875,
+                  370.3741455078125
+                ],
+                "box_iou": 0.9928753213140884,
+                "max_absolute_box_coordinate_error_px": 0.815643310546875,
+                "mask_iou": 0.9965237745868707,
+                "browser_positive_pixels": 57082,
+                "reference_positive_pixels": 57211,
+                "browser_score": 0.9584369659423828,
+                "reference_score": 0.9665469527244568,
+                "absolute_score_error": 0.008109986782073975
+              },
+              {
+                "browser_index": 1,
+                "reference_index": 1,
+                "browser_box": [
+                  12.959480285644531,
+                  55.423580169677734,
+                  315.3647155761719,
+                  473.8333435058594
+                ],
+                "reference_box": [
+                  12.877893447875977,
+                  54.82684326171875,
+                  314.87158203125,
+                  473.38671875
+                ],
+                "box_iou": 0.9956172594282752,
+                "max_absolute_box_coordinate_error_px": 0.5967369079589844,
+                "mask_iou": 0.9957515236941891,
+                "browser_positive_pixels": 50170,
+                "reference_positive_pixels": 50358,
+                "browser_score": 0.9699801802635193,
+                "reference_score": 0.9743022918701172,
+                "absolute_score_error": 0.0043221116065979
+              }
+            ]
+          },
+          {
+            "prompt": "airplane",
+            "iteration": 3,
+            "browser_count": 0,
+            "reference_count": 0,
+            "unmatched_browser": [],
+            "unmatched_reference": [],
+            "pairwise_mask_iou": [],
+            "matches": []
+          }
+        ]
+      },
+      "allTrackedChromiumProcessesExited": true,
+      "profileRemoved": true
+    },
+    {
+      "modelId": "ai-babai/sam3-text-onnx",
+      "revision": null,
+      "delivery": "loopback",
+      "device": "webgpu",
+      "dtype": "q4",
+      "commit": "b5b0986e4f296fa5d0f4c80d3c3cd09fcfae8cbe",
+      "buildArtifact": "dev-esbuild-bundle",
+      "bundleSha256": "3ccfa388cad48a5f1c18af7eae322cd1bc60dfeef5d66f400bd0d69c20903f42",
+      "chromium": "153.0.8010.12",
+      "onnxruntimeWeb": "1.31.1",
+      "gpuArchitecture": "metal-3",
+      "cpu": "Apple M4 Pro",
+      "systemMemoryBytes": 51539607552,
+      "macos": "15.8.1",
+      "requestedWasmThreads": 4,
+      "modelClass": "Sam3Model",
+      "processorClass": "Sam3Processor",
+      "sessionConfigurations": {
+        "vision_encoder": {
+          "dtype": "q4",
+          "device": "webgpu"
+        },
+        "text_encoder": {
+          "dtype": "q4",
+          "device": "webgpu"
+        },
+        "prompt_decoder": {
+          "dtype": "q4",
+          "device": "webgpu"
+        }
+      },
+      "fixture": {
+        "sha256": "941715e721c8864324a1425b445ea4dde0498b995c45ddce0141a58971c6ff99",
+        "width": 1800,
+        "height": 1200
+      },
+      "loadMilliseconds": 6472.205000013113,
+      "pageToReadyMilliseconds": 6734.16675,
+      "pageToFirstResponseMilliseconds": 11012.323667,
+      "graphPayloadBytes": 773330560,
+      "graphResources": [
+        {
+          "file": "vision_encoder_q4.onnx",
+          "decodedBodyBytes": 352061924,
+          "encodedBytes": 352062204
+        },
+        {
+          "file": "text_encoder_q4.onnx",
+          "decodedBodyBytes": 393316207,
+          "encodedBytes": 393316487
+        },
+        {
+          "file": "prompt_decoder_q4.onnx",
+          "decodedBodyBytes": 27952429,
+          "encodedBytes": 27952708
+        }
+      ],
+      "totalPageEncodedTransferBytes": 807534551,
+      "peakRssKiB": {
+        "sumAllChromiumProcesses": 4294544,
+        "rendererOnly": 3439328
+      },
+      "hostMemoryFreePercent": {
+        "beforeLaunch": 57,
+        "beforeLoad": 56,
+        "afterLoad": 68,
+        "afterInference": 69
+      },
+      "cases": [
+        {
+          "prompt": "truck",
+          "iteration": 1,
+          "threshold": 0.5,
+          "mask_threshold": 0.5,
+          "count": 1,
+          "boxes": [
+            [
+              86.28843688964844,
+              281.8266906738281,
+              1710.851318359375,
+              852.0767211914062
+            ]
+          ],
+          "scores": [
+            0.9428984522819519
+          ],
+          "milliseconds": {
+            "preprocess": 51.95000001788139,
+            "inference": 4096.879999995232,
+            "postprocess": 18.330000013113022,
+            "request": 4167.160000026226
+          }
+        }
+      ],
+      "parity": {
+        "reference": {
+          "modelId": "facebook/sam3",
+          "revision": "3c879f39826c281e95690f02c7821c4de09afae7",
+          "dtype": "float32",
+          "device": "cpu",
+          "transformers": "5.24.1",
+          "pytorch": "2.8.0"
+        },
+        "allCountsEqual": true,
+        "minimumMaskIoU": 0.9983465278643561,
+        "minimumBoxIoU": 0.9958743758801374,
+        "maxAbsoluteBoxCoordinateErrorPx": 1.64788818359375,
+        "cases": [
+          {
+            "prompt": "truck",
+            "iteration": 1,
+            "browser_count": 1,
+            "reference_count": 1,
+            "unmatched_browser": [],
+            "unmatched_reference": [],
+            "pairwise_mask_iou": [
+              [
+                0.9983465278643561
+              ]
+            ],
+            "matches": [
+              {
+                "browser_index": 0,
+                "reference_index": 0,
+                "browser_box": [
+                  86.28843688964844,
+                  281.8266906738281,
+                  1710.851318359375,
+                  852.0767211914062
+                ],
+                "reference_box": [
+                  85.58687591552734,
+                  281.68756103515625,
+                  1709.9322509765625,
+                  850.4288330078125
+                ],
+                "box_iou": 0.9958743758801374,
+                "max_absolute_box_coordinate_error_px": 1.64788818359375,
+                "mask_iou": 0.9983465278643561,
+                "browser_positive_pixels": 640844,
+                "reference_positive_pixels": 641455,
+                "browser_score": 0.9428984522819519,
+                "reference_score": 0.9327474236488342,
+                "absolute_score_error": 0.010151028633117676
+              }
+            ]
+          }
+        ]
+      },
+      "allTrackedChromiumProcessesExited": true,
+      "profileRemoved": true
+    },
+    {
+      "modelId": "ai-babai/sam3-text-onnx",
+      "revision": null,
+      "delivery": "loopback",
+      "device": "webgpu",
+      "dtype": "q4",
+      "commit": "b5b0986e4f296fa5d0f4c80d3c3cd09fcfae8cbe",
+      "buildArtifact": "packages/transformers/dist/transformers.js",
+      "bundleSha256": "4a0a6976950a56e85bd6080e1fb09003e99b931589b6689ce6bb91f9d48bb89f",
+      "chromium": "153.0.8010.12",
+      "onnxruntimeWeb": "1.31.1",
+      "gpuArchitecture": "metal-3",
+      "cpu": "Apple M4 Pro",
+      "systemMemoryBytes": 51539607552,
+      "macos": "15.8.1",
+      "requestedWasmThreads": 4,
+      "modelClass": "Sam3Model",
+      "processorClass": "Sam3Processor",
+      "sessionConfigurations": {
+        "vision_encoder": {
+          "dtype": "q4",
+          "device": "webgpu"
+        },
+        "text_encoder": {
+          "dtype": "q4",
+          "device": "webgpu"
+        },
+        "prompt_decoder": {
+          "dtype": "q4",
+          "device": "webgpu"
+        }
+      },
+      "fixture": {
+        "sha256": "cf6f3c4befa148732c7453e0de5afab00f682427435fead2d88b07a9615cdac2",
+        "width": 640,
+        "height": 480
+      },
+      "loadMilliseconds": 7366.990000009537,
+      "pageToReadyMilliseconds": 7562.8002910000005,
+      "pageToFirstResponseMilliseconds": 15073.682958,
+      "graphPayloadBytes": 773330560,
+      "graphResources": [
+        {
+          "file": "vision_encoder_q4.onnx",
+          "decodedBodyBytes": 352061924,
+          "encodedBytes": 352062204
+        },
+        {
+          "file": "text_encoder_q4.onnx",
+          "decodedBodyBytes": 393316207,
+          "encodedBytes": 393316487
+        },
+        {
+          "file": "prompt_decoder_q4.onnx",
+          "decodedBodyBytes": 27952429,
+          "encodedBytes": 27952708
+        }
+      ],
+      "totalPageEncodedTransferBytes": 807921104,
+      "peakRssKiB": {
+        "sumAllChromiumProcesses": 4353824,
+        "rendererOnly": 3479616
+      },
+      "hostMemoryFreePercent": {
+        "beforeLaunch": 78,
+        "beforeLoad": 77,
+        "afterLoad": 76,
+        "afterInference": 70
+      },
+      "cases": [
+        {
+          "prompt": "cat",
+          "iteration": 1,
+          "threshold": 0.5,
+          "mask_threshold": 0.5,
+          "count": 2,
+          "boxes": [
+            [
+              346.3410949707031,
+              26.226497650146484,
+              639.6716918945312,
+              371.1898193359375
+            ],
+            [
+              12.959775924682617,
+              55.423580169677734,
+              315.3646240234375,
+              473.833251953125
+            ]
+          ],
+          "scores": [
+            0.9584393501281738,
+            0.9699837565422058
+          ],
+          "milliseconds": {
+            "preprocess": 54.13499999046326,
+            "inference": 7372.920000016689,
+            "postprocess": 14.375,
+            "request": 7441.430000007153
+          }
+        },
+        {
+          "prompt": "airplane",
+          "iteration": 1,
+          "threshold": 0.5,
+          "mask_threshold": 0.5,
+          "count": 0,
+          "boxes": [],
+          "scores": [],
+          "milliseconds": {
+            "preprocess": 80.23500001430511,
+            "inference": 6097.75,
+            "postprocess": 0.16499999165534973,
+            "request": 6178.1500000059605
+          }
+        }
+      ],
+      "parity": {
+        "reference": {
+          "modelId": "facebook/sam3",
+          "revision": "3c879f39826c281e95690f02c7821c4de09afae7",
+          "dtype": "float32",
+          "device": "cpu",
+          "transformers": "5.24.1",
+          "pytorch": "2.8.0"
+        },
+        "allCountsEqual": true,
+        "minimumMaskIoU": 0.9957515236941891,
+        "minimumBoxIoU": 0.9928754171054531,
+        "maxAbsoluteBoxCoordinateErrorPx": 0.815673828125,
+        "cases": [
+          {
+            "prompt": "cat",
+            "iteration": 1,
+            "browser_count": 2,
+            "reference_count": 2,
+            "unmatched_browser": [],
+            "unmatched_reference": [],
+            "pairwise_mask_iou": [
+              [
+                0.9965237745868707,
+                0
+              ],
+              [
+                0,
+                0.9957515236941891
+              ]
+            ],
+            "matches": [
+              {
+                "browser_index": 0,
+                "reference_index": 0,
+                "browser_box": [
+                  346.3410949707031,
+                  26.226497650146484,
+                  639.6716918945312,
+                  371.1898193359375
+                ],
+                "reference_box": [
+                  347.1114501953125,
+                  25.925273895263672,
+                  639.29638671875,
+                  370.3741455078125
+                ],
+                "box_iou": 0.9928754171054531,
+                "max_absolute_box_coordinate_error_px": 0.815673828125,
+                "mask_iou": 0.9965237745868707,
+                "browser_positive_pixels": 57082,
+                "reference_positive_pixels": 57211,
+                "browser_score": 0.9584393501281738,
+                "reference_score": 0.9665469527244568,
+                "absolute_score_error": 0.008107602596282959
+              },
+              {
+                "browser_index": 1,
+                "reference_index": 1,
+                "browser_box": [
+                  12.959775924682617,
+                  55.423580169677734,
+                  315.3646240234375,
+                  473.833251953125
+                ],
+                "reference_box": [
+                  12.877893447875977,
+                  54.82684326171875,
+                  314.87158203125,
+                  473.38671875
+                ],
+                "box_iou": 0.995616803930226,
+                "max_absolute_box_coordinate_error_px": 0.5967369079589844,
+                "mask_iou": 0.9957515236941891,
+                "browser_positive_pixels": 50170,
+                "reference_positive_pixels": 50358,
+                "browser_score": 0.9699837565422058,
+                "reference_score": 0.9743022918701172,
+                "absolute_score_error": 0.004318535327911377
+              }
+            ]
+          },
+          {
+            "prompt": "airplane",
+            "iteration": 1,
+            "browser_count": 0,
+            "reference_count": 0,
+            "unmatched_browser": [],
+            "unmatched_reference": [],
+            "pairwise_mask_iou": [],
+            "matches": []
+          }
+        ]
+      },
+      "allTrackedChromiumProcessesExited": true,
+      "profileRemoved": true
+    }
+  ]
+}
