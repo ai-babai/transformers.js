@@ -1,0 +1,1606 @@
+{
+  "runs": [
+    {
+      "commit": "b5b0986e4f296fa5d0f4c80d3c3cd09fcfae8cbe",
+      "bundleSha256": "4a0a6976950a56e85bd6080e1fb09003e99b931589b6689ce6bb91f9d48bb89f",
+      "modelId": "ai-babai/sam3-text-onnx",
+      "modelRevision": "b7dfd822f67e204458b255bda5e98404b599f3a4",
+      "modelDelivery": "verified loopback",
+      "processor": "Sam3Processor",
+      "model": "Sam3Model",
+      "chromium": "153.0.8010.12",
+      "onnxruntime": "1.31.1",
+      "macos": "15.8.1",
+      "cpu": "Apple M4 Pro",
+      "gpuArchitecture": "metal-3",
+      "hardwareMemoryBytes": 51539607552,
+      "fixture": {
+        "sha256": "cf6f3c4befa148732c7453e0de5afab00f682427435fead2d88b07a9615cdac2",
+        "width": 640,
+        "height": 480
+      },
+      "providers": {
+        "vision_encoder": {
+          "dtype": "q4",
+          "device": "webgpu"
+        },
+        "text_encoder": {
+          "dtype": "q4",
+          "device": "webgpu"
+        },
+        "prompt_decoder": {
+          "dtype": "q4",
+          "device": "webgpu"
+        }
+      },
+      "sessionOptions": {},
+      "features": [
+        {
+          "name": "fpn_hidden_state_0",
+          "dims": [
+            1,
+            256,
+            288,
+            288
+          ],
+          "type": "float32",
+          "location": "cpu",
+          "bytes": 84934656
+        },
+        {
+          "name": "fpn_hidden_state_1",
+          "dims": [
+            1,
+            256,
+            144,
+            144
+          ],
+          "type": "float32",
+          "location": "cpu",
+          "bytes": 21233664
+        },
+        {
+          "name": "fpn_hidden_state_2",
+          "dims": [
+            1,
+            256,
+            72,
+            72
+          ],
+          "type": "float32",
+          "location": "cpu",
+          "bytes": 5308416
+        }
+      ],
+      "locations": {
+        "fpn_hidden_state_0": "cpu",
+        "fpn_hidden_state_1": "cpu",
+        "fpn_hidden_state_2": "cpu"
+      },
+      "retainedFeatureBytes": 111476736,
+      "warmCacheCreationMilliseconds": 5845.395000010729,
+      "firstRequestVisionMilliseconds": 9144.895000010729,
+      "all": {
+        "pairs": 6,
+        "fullRequestMilliseconds": 6741.489999994636,
+        "reuseRequestMilliseconds": 1661.6924999952316,
+        "fullInferenceMilliseconds": 6614.295000001788,
+        "reuseInferenceMilliseconds": 1506.845000013709,
+        "fullVisionMilliseconds": 5110.9150000065565,
+        "fullDecoderMilliseconds": 1393.7975000143051,
+        "reuseDecoderMilliseconds": 1392.2450000047684,
+        "savedRequestMilliseconds": 5111.530000001192,
+        "requestSpeedup": 4.141740975575213
+      },
+      "byPrompt": {
+        "cat": {
+          "pairs": 3,
+          "fullRequestMilliseconds": 6772.534999996424,
+          "reuseRequestMilliseconds": 1658.7899999916553,
+          "fullInferenceMilliseconds": 6649.270000010729,
+          "reuseInferenceMilliseconds": 1496.925000011921,
+          "fullVisionMilliseconds": 5137.2750000059605,
+          "fullDecoderMilliseconds": 1409.3350000083447,
+          "reuseDecoderMilliseconds": 1381.030000001192,
+          "savedRequestMilliseconds": 5133.439999997616,
+          "requestSpeedup": 4.131874601533986
+        },
+        "airplane": {
+          "pairs": 3,
+          "fullRequestMilliseconds": 6710.444999992847,
+          "reuseRequestMilliseconds": 1684.449999988079,
+          "fullInferenceMilliseconds": 6579.319999992847,
+          "reuseInferenceMilliseconds": 1548.925000011921,
+          "fullVisionMilliseconds": 5084.555000007153,
+          "fullDecoderMilliseconds": 1383.6450000107288,
+          "reuseDecoderMilliseconds": 1447.6700000166893,
+          "savedRequestMilliseconds": 5089.620000004768,
+          "requestSpeedup": 4.15160734961644
+        }
+      },
+      "exact": {
+        "counts": true,
+        "masks": true,
+        "boxes": false,
+        "scores": false
+      },
+      "maximumBoxDeltaPx": 0.0002956390380859375,
+      "maximumScoreDelta": 0.000005066394805908203,
+      "withinModeCatSpread": {
+        "full": {
+          "boxPx": 0.0002956390380859375,
+          "score": 0.000005066394805908203
+        },
+        "reuse": {
+          "boxPx": 0,
+          "score": 0
+        }
+      },
+      "transferProbe": {
+        "encodeEvents": [
+          {
+            "operation": "copy-to-readback",
+            "bytes": 84934656
+          },
+          {
+            "operation": "copy-to-readback",
+            "bytes": 21233664
+          },
+          {
+            "operation": "copy-to-readback",
+            "bytes": 5308416
+          }
+        ],
+        "reuseEvents": [
+          {
+            "operation": "buffer-copy",
+            "bytes": 84934656
+          },
+          {
+            "operation": "buffer-copy",
+            "bytes": 21233664
+          },
+          {
+            "operation": "buffer-copy",
+            "bytes": 5308416
+          },
+          {
+            "operation": "copy-to-readback",
+            "bytes": 5308416
+          },
+          {
+            "operation": "copy-to-readback",
+            "bytes": 5308416
+          },
+          {
+            "operation": "copy-to-readback",
+            "bytes": 5308416
+          },
+          {
+            "operation": "copy-to-readback",
+            "bytes": 5308416
+          },
+          {
+            "operation": "copy-to-readback",
+            "bytes": 5308416
+          },
+          {
+            "operation": "copy-to-readback",
+            "bytes": 5308416
+          },
+          {
+            "operation": "copy-to-readback",
+            "bytes": 5308416
+          }
+        ],
+        "explicitReadback": [],
+        "explicitReadbackEvents": [],
+        "queueDrainedBeforeExplicitRead": true,
+        "decoderInputLocations": {
+          "fpn_hidden_state_0": "cpu",
+          "fpn_hidden_state_1": "cpu",
+          "fpn_hidden_state_2": "cpu"
+        },
+        "explicitReadbackTotalMilliseconds": null
+      },
+      "pairs": [
+        {
+          "index": 1,
+          "prompt": "cat",
+          "order": [
+            "full",
+            "reuse"
+          ],
+          "full": {
+            "kind": "full",
+            "count": 2,
+            "maskSha256": [
+              "ca8da0df749cc38496aea149c9000d7bf73bf03e1c1b7fa9568ac9674588c2e6",
+              "5f925d625713184270433fe4876576c57495e086ee29581d809ec7bb7f468ce4"
+            ],
+            "boxes": [
+              [
+                346.3410949707031,
+                26.226497650146484,
+                639.6716918945312,
+                371.1898193359375
+              ],
+              [
+                12.959775924682617,
+                55.423580169677734,
+                315.3646240234375,
+                473.833251953125
+              ]
+            ],
+            "scores": [
+              0.9584393501281738,
+              0.9699837565422058
+            ],
+            "outputLocations": {
+              "pred_masks": "cpu",
+              "pred_boxes": "cpu",
+              "pred_logits": "cpu",
+              "presence_logits": "cpu",
+              "semantic_seg": "cpu"
+            },
+            "visionCalls": 1,
+            "visionMilliseconds": 5644.754999995232,
+            "milliseconds": {
+              "preprocess": 152.02500000596046,
+              "inference": 7276.419999986887,
+              "postprocess": 20.33500000834465,
+              "request": 7448.780000001192,
+              "decoder": 1443.7649999856949
+            }
+          },
+          "reuse": {
+            "kind": "reuse",
+            "count": 2,
+            "maskSha256": [
+              "ca8da0df749cc38496aea149c9000d7bf73bf03e1c1b7fa9568ac9674588c2e6",
+              "5f925d625713184270433fe4876576c57495e086ee29581d809ec7bb7f468ce4"
+            ],
+            "boxes": [
+              [
+                346.3410949707031,
+                26.226497650146484,
+                639.6716918945312,
+                371.1898193359375
+              ],
+              [
+                12.959775924682617,
+                55.423580169677734,
+                315.3646240234375,
+                473.833251953125
+              ]
+            ],
+            "scores": [
+              0.9584393501281738,
+              0.9699837565422058
+            ],
+            "outputLocations": {
+              "pred_masks": "cpu",
+              "pred_boxes": "cpu",
+              "pred_logits": "cpu",
+              "presence_logits": "cpu",
+              "semantic_seg": "cpu"
+            },
+            "visionCalls": 0,
+            "visionMilliseconds": 0,
+            "sameFeatureTensors": true,
+            "decoderInputLocations": {
+              "fpn_hidden_state_0": "cpu",
+              "fpn_hidden_state_1": "cpu",
+              "fpn_hidden_state_2": "cpu"
+            },
+            "milliseconds": {
+              "preprocess": 162.34000000357628,
+              "inference": 1486.280000001192,
+              "postprocess": 15.974999994039536,
+              "request": 1664.594999998808,
+              "decoder": 1381.030000001192
+            }
+          },
+          "parity": {
+            "countsExact": true,
+            "masksByteExact": true,
+            "boxesExact": true,
+            "scoresExact": true,
+            "maximumBoxDeltaPx": 0,
+            "maximumScoreDelta": 0
+          }
+        },
+        {
+          "index": 2,
+          "prompt": "airplane",
+          "order": [
+            "reuse",
+            "full"
+          ],
+          "full": {
+            "kind": "full",
+            "count": 0,
+            "maskSha256": [],
+            "boxes": [],
+            "scores": [],
+            "outputLocations": {
+              "pred_masks": "cpu",
+              "pred_boxes": "cpu",
+              "pred_logits": "cpu",
+              "presence_logits": "cpu",
+              "semantic_seg": "cpu"
+            },
+            "visionCalls": 1,
+            "visionMilliseconds": 5391.625,
+            "milliseconds": {
+              "preprocess": 136.85499998927116,
+              "inference": 6856.240000009537,
+              "postprocess": 0.08000001311302185,
+              "request": 6993.175000011921,
+              "decoder": 1358.0649999976158
+            }
+          },
+          "reuse": {
+            "kind": "reuse",
+            "count": 0,
+            "maskSha256": [],
+            "boxes": [],
+            "scores": [],
+            "outputLocations": {
+              "pred_masks": "cpu",
+              "pred_boxes": "cpu",
+              "pred_logits": "cpu",
+              "presence_logits": "cpu",
+              "semantic_seg": "cpu"
+            },
+            "visionCalls": 0,
+            "visionMilliseconds": 0,
+            "sameFeatureTensors": true,
+            "decoderInputLocations": {
+              "fpn_hidden_state_0": "cpu",
+              "fpn_hidden_state_1": "cpu",
+              "fpn_hidden_state_2": "cpu"
+            },
+            "milliseconds": {
+              "preprocess": 129.4050000011921,
+              "inference": 1554.9350000023842,
+              "postprocess": 0.10999998450279236,
+              "request": 1684.449999988079,
+              "decoder": 1460.050000011921
+            }
+          },
+          "parity": {
+            "countsExact": true,
+            "masksByteExact": true,
+            "boxesExact": true,
+            "scoresExact": true,
+            "maximumBoxDeltaPx": 0,
+            "maximumScoreDelta": 0
+          }
+        },
+        {
+          "index": 3,
+          "prompt": "cat",
+          "order": [
+            "reuse",
+            "full"
+          ],
+          "full": {
+            "kind": "full",
+            "count": 2,
+            "maskSha256": [
+              "ca8da0df749cc38496aea149c9000d7bf73bf03e1c1b7fa9568ac9674588c2e6",
+              "5f925d625713184270433fe4876576c57495e086ee29581d809ec7bb7f468ce4"
+            ],
+            "boxes": [
+              [
+                346.3410949707031,
+                26.226497650146484,
+                639.6716918945312,
+                371.1898193359375
+              ],
+              [
+                12.959775924682617,
+                55.423580169677734,
+                315.3646240234375,
+                473.833251953125
+              ]
+            ],
+            "scores": [
+              0.9584393501281738,
+              0.9699837565422058
+            ],
+            "outputLocations": {
+              "pred_masks": "cpu",
+              "pred_boxes": "cpu",
+              "pred_logits": "cpu",
+              "presence_logits": "cpu",
+              "semantic_seg": "cpu"
+            },
+            "visionCalls": 1,
+            "visionMilliseconds": 4909.270000010729,
+            "milliseconds": {
+              "preprocess": 121.95500001311302,
+              "inference": 6352.340000003576,
+              "postprocess": 14.419999986886978,
+              "request": 6488.715000003576,
+              "decoder": 1335.4549999833107
+            }
+          },
+          "reuse": {
+            "kind": "reuse",
+            "count": 2,
+            "maskSha256": [
+              "ca8da0df749cc38496aea149c9000d7bf73bf03e1c1b7fa9568ac9674588c2e6",
+              "5f925d625713184270433fe4876576c57495e086ee29581d809ec7bb7f468ce4"
+            ],
+            "boxes": [
+              [
+                346.3410949707031,
+                26.226497650146484,
+                639.6716918945312,
+                371.1898193359375
+              ],
+              [
+                12.959775924682617,
+                55.423580169677734,
+                315.3646240234375,
+                473.833251953125
+              ]
+            ],
+            "scores": [
+              0.9584393501281738,
+              0.9699837565422058
+            ],
+            "outputLocations": {
+              "pred_masks": "cpu",
+              "pred_boxes": "cpu",
+              "pred_logits": "cpu",
+              "presence_logits": "cpu",
+              "semantic_seg": "cpu"
+            },
+            "visionCalls": 0,
+            "visionMilliseconds": 0,
+            "sameFeatureTensors": true,
+            "decoderInputLocations": {
+              "fpn_hidden_state_0": "cpu",
+              "fpn_hidden_state_1": "cpu",
+              "fpn_hidden_state_2": "cpu"
+            },
+            "milliseconds": {
+              "preprocess": 124.72999998927116,
+              "inference": 1516.7650000154972,
+              "postprocess": 17.294999986886978,
+              "request": 1658.7899999916553,
+              "decoder": 1403.4600000083447
+            }
+          },
+          "parity": {
+            "countsExact": true,
+            "masksByteExact": true,
+            "boxesExact": true,
+            "scoresExact": true,
+            "maximumBoxDeltaPx": 0,
+            "maximumScoreDelta": 0
+          }
+        },
+        {
+          "index": 4,
+          "prompt": "airplane",
+          "order": [
+            "full",
+            "reuse"
+          ],
+          "full": {
+            "kind": "full",
+            "count": 0,
+            "maskSha256": [],
+            "boxes": [],
+            "scores": [],
+            "outputLocations": {
+              "pred_masks": "cpu",
+              "pred_boxes": "cpu",
+              "pred_logits": "cpu",
+              "presence_logits": "cpu",
+              "semantic_seg": "cpu"
+            },
+            "visionCalls": 1,
+            "visionMilliseconds": 4984.084999978542,
+            "milliseconds": {
+              "preprocess": 106.5799999833107,
+              "inference": 6510.6500000059605,
+              "postprocess": 0.11500000953674316,
+              "request": 6617.344999998808,
+              "decoder": 1403.9500000178814
+            }
+          },
+          "reuse": {
+            "kind": "reuse",
+            "count": 0,
+            "maskSha256": [],
+            "boxes": [],
+            "scores": [],
+            "outputLocations": {
+              "pred_masks": "cpu",
+              "pred_boxes": "cpu",
+              "pred_logits": "cpu",
+              "presence_logits": "cpu",
+              "semantic_seg": "cpu"
+            },
+            "visionCalls": 0,
+            "visionMilliseconds": 0,
+            "sameFeatureTensors": true,
+            "decoderInputLocations": {
+              "fpn_hidden_state_0": "cpu",
+              "fpn_hidden_state_1": "cpu",
+              "fpn_hidden_state_2": "cpu"
+            },
+            "milliseconds": {
+              "preprocess": 106.55000001192093,
+              "inference": 1421.1200000047684,
+              "postprocess": 0.054999977350234985,
+              "request": 1527.7249999940395,
+              "decoder": 1333.9650000035763
+            }
+          },
+          "parity": {
+            "countsExact": true,
+            "masksByteExact": true,
+            "boxesExact": true,
+            "scoresExact": true,
+            "maximumBoxDeltaPx": 0,
+            "maximumScoreDelta": 0
+          }
+        },
+        {
+          "index": 5,
+          "prompt": "cat",
+          "order": [
+            "full",
+            "reuse"
+          ],
+          "full": {
+            "kind": "full",
+            "count": 2,
+            "maskSha256": [
+              "ca8da0df749cc38496aea149c9000d7bf73bf03e1c1b7fa9568ac9674588c2e6",
+              "5f925d625713184270433fe4876576c57495e086ee29581d809ec7bb7f468ce4"
+            ],
+            "boxes": [
+              [
+                346.341064453125,
+                26.2264404296875,
+                639.6716918945312,
+                371.1898498535156
+              ],
+              [
+                12.959480285644531,
+                55.42363739013672,
+                315.3647155761719,
+                473.8334045410156
+              ]
+            ],
+            "scores": [
+              0.9584375023841858,
+              0.9699786901473999
+            ],
+            "outputLocations": {
+              "pred_masks": "cpu",
+              "pred_boxes": "cpu",
+              "pred_logits": "cpu",
+              "presence_logits": "cpu",
+              "semantic_seg": "cpu"
+            },
+            "visionCalls": 1,
+            "visionMilliseconds": 5137.2750000059605,
+            "milliseconds": {
+              "preprocess": 111.56999999284744,
+              "inference": 6649.270000010729,
+              "postprocess": 11.694999992847443,
+              "request": 6772.534999996424,
+              "decoder": 1409.3350000083447
+            }
+          },
+          "reuse": {
+            "kind": "reuse",
+            "count": 2,
+            "maskSha256": [
+              "ca8da0df749cc38496aea149c9000d7bf73bf03e1c1b7fa9568ac9674588c2e6",
+              "5f925d625713184270433fe4876576c57495e086ee29581d809ec7bb7f468ce4"
+            ],
+            "boxes": [
+              [
+                346.3410949707031,
+                26.226497650146484,
+                639.6716918945312,
+                371.1898193359375
+              ],
+              [
+                12.959775924682617,
+                55.423580169677734,
+                315.3646240234375,
+                473.833251953125
+              ]
+            ],
+            "scores": [
+              0.9584393501281738,
+              0.9699837565422058
+            ],
+            "outputLocations": {
+              "pred_masks": "cpu",
+              "pred_boxes": "cpu",
+              "pred_logits": "cpu",
+              "presence_logits": "cpu",
+              "semantic_seg": "cpu"
+            },
+            "visionCalls": 0,
+            "visionMilliseconds": 0,
+            "sameFeatureTensors": true,
+            "decoderInputLocations": {
+              "fpn_hidden_state_0": "cpu",
+              "fpn_hidden_state_1": "cpu",
+              "fpn_hidden_state_2": "cpu"
+            },
+            "milliseconds": {
+              "preprocess": 128.7800000011921,
+              "inference": 1496.925000011921,
+              "postprocess": 13.389999985694885,
+              "request": 1639.094999998808,
+              "decoder": 1377.2450000047684
+            }
+          },
+          "parity": {
+            "countsExact": true,
+            "masksByteExact": true,
+            "boxesExact": false,
+            "scoresExact": false,
+            "maximumBoxDeltaPx": 0.0002956390380859375,
+            "maximumScoreDelta": 0.000005066394805908203
+          }
+        },
+        {
+          "index": 6,
+          "prompt": "airplane",
+          "order": [
+            "reuse",
+            "full"
+          ],
+          "full": {
+            "kind": "full",
+            "count": 0,
+            "maskSha256": [],
+            "boxes": [],
+            "scores": [],
+            "outputLocations": {
+              "pred_masks": "cpu",
+              "pred_boxes": "cpu",
+              "pred_logits": "cpu",
+              "presence_logits": "cpu",
+              "semantic_seg": "cpu"
+            },
+            "visionCalls": 1,
+            "visionMilliseconds": 5084.555000007153,
+            "milliseconds": {
+              "preprocess": 131.02500000596046,
+              "inference": 6579.319999992847,
+              "postprocess": 0.09999999403953552,
+              "request": 6710.444999992847,
+              "decoder": 1383.6450000107288
+            }
+          },
+          "reuse": {
+            "kind": "reuse",
+            "count": 0,
+            "maskSha256": [],
+            "boxes": [],
+            "scores": [],
+            "outputLocations": {
+              "pred_masks": "cpu",
+              "pred_boxes": "cpu",
+              "pred_logits": "cpu",
+              "presence_logits": "cpu",
+              "semantic_seg": "cpu"
+            },
+            "visionCalls": 0,
+            "visionMilliseconds": 0,
+            "sameFeatureTensors": true,
+            "decoderInputLocations": {
+              "fpn_hidden_state_0": "cpu",
+              "fpn_hidden_state_1": "cpu",
+              "fpn_hidden_state_2": "cpu"
+            },
+            "milliseconds": {
+              "preprocess": 140.78499999642372,
+              "inference": 1548.925000011921,
+              "postprocess": 0.06499999761581421,
+              "request": 1689.7750000059605,
+              "decoder": 1447.6700000166893
+            }
+          },
+          "parity": {
+            "countsExact": true,
+            "masksByteExact": true,
+            "boxesExact": true,
+            "scoresExact": true,
+            "maximumBoxDeltaPx": 0,
+            "maximumScoreDelta": 0
+          }
+        }
+      ],
+      "disposedFeatureLocations": [
+        "none",
+        "none",
+        "none"
+      ],
+      "profileRemoved": true,
+      "allTrackedChromiumProcessesExited": true
+    },
+    {
+      "commit": "b5b0986e4f296fa5d0f4c80d3c3cd09fcfae8cbe",
+      "bundleSha256": "4a0a6976950a56e85bd6080e1fb09003e99b931589b6689ce6bb91f9d48bb89f",
+      "modelId": "ai-babai/sam3-text-onnx",
+      "modelRevision": "b7dfd822f67e204458b255bda5e98404b599f3a4",
+      "modelDelivery": "verified loopback",
+      "processor": "Sam3Processor",
+      "model": "Sam3Model",
+      "chromium": "153.0.8010.12",
+      "onnxruntime": "1.31.1",
+      "macos": "15.8.1",
+      "cpu": "Apple M4 Pro",
+      "gpuArchitecture": "metal-3",
+      "hardwareMemoryBytes": 51539607552,
+      "fixture": {
+        "sha256": "cf6f3c4befa148732c7453e0de5afab00f682427435fead2d88b07a9615cdac2",
+        "width": 640,
+        "height": 480
+      },
+      "providers": {
+        "vision_encoder": {
+          "dtype": "q4",
+          "device": "webgpu"
+        },
+        "text_encoder": {
+          "dtype": "q4",
+          "device": "webgpu"
+        },
+        "prompt_decoder": {
+          "dtype": "q4",
+          "device": "webgpu"
+        }
+      },
+      "sessionOptions": {
+        "preferredOutputLocation": {
+          "fpn_hidden_state_0": "gpu-buffer",
+          "fpn_hidden_state_1": "gpu-buffer",
+          "fpn_hidden_state_2": "gpu-buffer"
+        }
+      },
+      "features": [
+        {
+          "name": "fpn_hidden_state_0",
+          "dims": [
+            1,
+            256,
+            288,
+            288
+          ],
+          "type": "float32",
+          "location": "gpu-buffer",
+          "bytes": 84934656,
+          "bufferBytes": 134217728
+        },
+        {
+          "name": "fpn_hidden_state_1",
+          "dims": [
+            1,
+            256,
+            144,
+            144
+          ],
+          "type": "float32",
+          "location": "gpu-buffer",
+          "bytes": 21233664,
+          "bufferBytes": 26214400
+        },
+        {
+          "name": "fpn_hidden_state_2",
+          "dims": [
+            1,
+            256,
+            72,
+            72
+          ],
+          "type": "float32",
+          "location": "gpu-buffer",
+          "bytes": 5308416,
+          "bufferBytes": 8388608
+        }
+      ],
+      "locations": {
+        "fpn_hidden_state_0": "gpu-buffer",
+        "fpn_hidden_state_1": "gpu-buffer",
+        "fpn_hidden_state_2": "gpu-buffer"
+      },
+      "retainedFeatureBytes": 111476736,
+      "warmCacheCreationMilliseconds": 1181.4650000035763,
+      "firstRequestVisionMilliseconds": 2279.015000015497,
+      "all": {
+        "pairs": 6,
+        "fullRequestMilliseconds": 6258.827500000596,
+        "reuseRequestMilliseconds": 1470.842500001192,
+        "fullInferenceMilliseconds": 6143.657499998808,
+        "reuseInferenceMilliseconds": 1344.344999998808,
+        "fullVisionMilliseconds": 1382.4149999916553,
+        "fullDecoderMilliseconds": 1269.782499998808,
+        "reuseDecoderMilliseconds": 1258.5375000089407,
+        "savedRequestMilliseconds": 4797.962499991059,
+        "requestSpeedup": 4.228883451348919
+      },
+      "byPrompt": {
+        "cat": {
+          "pairs": 3,
+          "fullRequestMilliseconds": 6276.884999990463,
+          "reuseRequestMilliseconds": 1460.8100000023842,
+          "fullInferenceMilliseconds": 6149.689999997616,
+          "reuseInferenceMilliseconds": 1332.6500000059605,
+          "fullVisionMilliseconds": 1264.505000025034,
+          "fullDecoderMilliseconds": 1243.3050000071526,
+          "reuseDecoderMilliseconds": 1238.9950000047684,
+          "savedRequestMilliseconds": 4816.074999988079,
+          "requestSpeedup": 4.296852431171897
+        },
+        "airplane": {
+          "pairs": 3,
+          "fullRequestMilliseconds": 6240.770000010729,
+          "reuseRequestMilliseconds": 1512.4350000023842,
+          "fullInferenceMilliseconds": 6137.625,
+          "reuseInferenceMilliseconds": 1405.119999974966,
+          "fullVisionMilliseconds": 1395.8549999892712,
+          "fullDecoderMilliseconds": 1296.2599999904633,
+          "reuseDecoderMilliseconds": 1322.7400000095367,
+          "savedRequestMilliseconds": 4779.8499999940395,
+          "requestSpeedup": 4.140102432048998
+        }
+      },
+      "exact": {
+        "counts": true,
+        "masks": true,
+        "boxes": false,
+        "scores": false
+      },
+      "maximumBoxDeltaPx": 0.0002956390380859375,
+      "maximumScoreDelta": 0.0000035762786865234375,
+      "withinModeCatSpread": {
+        "full": {
+          "boxPx": 0.0002956390380859375,
+          "score": 0.0000035762786865234375
+        },
+        "reuse": {
+          "boxPx": 0.0002956390380859375,
+          "score": 0.0000035762786865234375
+        }
+      },
+      "transferProbe": {
+        "encodeEvents": [],
+        "reuseEvents": [
+          {
+            "operation": "copy-to-readback",
+            "bytes": 5308416
+          },
+          {
+            "operation": "copy-to-readback",
+            "bytes": 5308416
+          },
+          {
+            "operation": "copy-to-readback",
+            "bytes": 5308416
+          },
+          {
+            "operation": "copy-to-readback",
+            "bytes": 5308416
+          },
+          {
+            "operation": "copy-to-readback",
+            "bytes": 5308416
+          },
+          {
+            "operation": "copy-to-readback",
+            "bytes": 5308416
+          },
+          {
+            "operation": "copy-to-readback",
+            "bytes": 5308416
+          }
+        ],
+        "explicitReadback": [
+          {
+            "name": "fpn_hidden_state_0",
+            "milliseconds": 40.94499999284744,
+            "bytes": 84934656,
+            "location": "cpu"
+          },
+          {
+            "name": "fpn_hidden_state_1",
+            "milliseconds": 19.264999985694885,
+            "bytes": 21233664,
+            "location": "cpu"
+          },
+          {
+            "name": "fpn_hidden_state_2",
+            "milliseconds": 5.689999997615814,
+            "bytes": 5308416,
+            "location": "cpu"
+          }
+        ],
+        "explicitReadbackEvents": [
+          {
+            "operation": "copy-to-readback",
+            "bytes": 84934656
+          },
+          {
+            "operation": "copy-to-readback",
+            "bytes": 21233664
+          },
+          {
+            "operation": "copy-to-readback",
+            "bytes": 5308416
+          }
+        ],
+        "queueDrainedBeforeExplicitRead": true,
+        "decoderInputLocations": {
+          "fpn_hidden_state_0": "gpu-buffer",
+          "fpn_hidden_state_1": "gpu-buffer",
+          "fpn_hidden_state_2": "gpu-buffer"
+        },
+        "explicitReadbackTotalMilliseconds": 65.89999997615814
+      },
+      "pairs": [
+        {
+          "index": 1,
+          "prompt": "cat",
+          "order": [
+            "full",
+            "reuse"
+          ],
+          "full": {
+            "kind": "full",
+            "count": 2,
+            "maskSha256": [
+              "ca8da0df749cc38496aea149c9000d7bf73bf03e1c1b7fa9568ac9674588c2e6",
+              "5f925d625713184270433fe4876576c57495e086ee29581d809ec7bb7f468ce4"
+            ],
+            "boxes": [
+              [
+                346.34100341796875,
+                26.22645378112793,
+                639.6716918945312,
+                371.1897888183594
+              ],
+              [
+                12.959480285644531,
+                55.423580169677734,
+                315.3647155761719,
+                473.8333435058594
+              ]
+            ],
+            "scores": [
+              0.9584369659423828,
+              0.9699801802635193
+            ],
+            "outputLocations": {
+              "pred_masks": "cpu",
+              "pred_boxes": "cpu",
+              "pred_logits": "cpu",
+              "presence_logits": "cpu",
+              "semantic_seg": "cpu"
+            },
+            "visionCalls": 1,
+            "visionMilliseconds": 1140.4200000166893,
+            "milliseconds": {
+              "preprocess": 115.89500001072884,
+              "inference": 5899.805000007153,
+              "postprocess": 23.15999999642372,
+              "request": 6038.860000014305,
+              "decoder": 1230.219999998808
+            }
+          },
+          "reuse": {
+            "kind": "reuse",
+            "count": 2,
+            "maskSha256": [
+              "ca8da0df749cc38496aea149c9000d7bf73bf03e1c1b7fa9568ac9674588c2e6",
+              "5f925d625713184270433fe4876576c57495e086ee29581d809ec7bb7f468ce4"
+            ],
+            "boxes": [
+              [
+                346.34100341796875,
+                26.22645378112793,
+                639.6716918945312,
+                371.1897888183594
+              ],
+              [
+                12.959480285644531,
+                55.423580169677734,
+                315.3647155761719,
+                473.8333435058594
+              ]
+            ],
+            "scores": [
+              0.9584369659423828,
+              0.9699801802635193
+            ],
+            "outputLocations": {
+              "pred_masks": "cpu",
+              "pred_boxes": "cpu",
+              "pred_logits": "cpu",
+              "presence_logits": "cpu",
+              "semantic_seg": "cpu"
+            },
+            "visionCalls": 0,
+            "visionMilliseconds": 0,
+            "sameFeatureTensors": true,
+            "decoderInputLocations": {
+              "fpn_hidden_state_0": "gpu-buffer",
+              "fpn_hidden_state_1": "gpu-buffer",
+              "fpn_hidden_state_2": "gpu-buffer"
+            },
+            "milliseconds": {
+              "preprocess": 114.96500000357628,
+              "inference": 1322.0399999916553,
+              "postprocess": 14.325000017881393,
+              "request": 1451.330000013113,
+              "decoder": 1236.425000011921
+            }
+          },
+          "parity": {
+            "countsExact": true,
+            "masksByteExact": true,
+            "boxesExact": true,
+            "scoresExact": true,
+            "maximumBoxDeltaPx": 0,
+            "maximumScoreDelta": 0
+          }
+        },
+        {
+          "index": 2,
+          "prompt": "airplane",
+          "order": [
+            "reuse",
+            "full"
+          ],
+          "full": {
+            "kind": "full",
+            "count": 0,
+            "maskSha256": [],
+            "boxes": [],
+            "scores": [],
+            "outputLocations": {
+              "pred_masks": "cpu",
+              "pred_boxes": "cpu",
+              "pred_logits": "cpu",
+              "presence_logits": "cpu",
+              "semantic_seg": "cpu"
+            },
+            "visionCalls": 1,
+            "visionMilliseconds": 1368.9749999940395,
+            "milliseconds": {
+              "preprocess": 113.72500002384186,
+              "inference": 6085.559999972582,
+              "postprocess": 0.125,
+              "request": 6199.409999996424,
+              "decoder": 1296.2599999904633
+            }
+          },
+          "reuse": {
+            "kind": "reuse",
+            "count": 0,
+            "maskSha256": [],
+            "boxes": [],
+            "scores": [],
+            "outputLocations": {
+              "pred_masks": "cpu",
+              "pred_boxes": "cpu",
+              "pred_logits": "cpu",
+              "presence_logits": "cpu",
+              "semantic_seg": "cpu"
+            },
+            "visionCalls": 0,
+            "visionMilliseconds": 0,
+            "sameFeatureTensors": true,
+            "decoderInputLocations": {
+              "fpn_hidden_state_0": "gpu-buffer",
+              "fpn_hidden_state_1": "gpu-buffer",
+              "fpn_hidden_state_2": "gpu-buffer"
+            },
+            "milliseconds": {
+              "preprocess": 115.63499999046326,
+              "inference": 1303.6700000166893,
+              "postprocess": 0.2549999952316284,
+              "request": 1419.5600000023842,
+              "decoder": 1223.2549999952316
+            }
+          },
+          "parity": {
+            "countsExact": true,
+            "masksByteExact": true,
+            "boxesExact": true,
+            "scoresExact": true,
+            "maximumBoxDeltaPx": 0,
+            "maximumScoreDelta": 0
+          }
+        },
+        {
+          "index": 3,
+          "prompt": "cat",
+          "order": [
+            "reuse",
+            "full"
+          ],
+          "full": {
+            "kind": "full",
+            "count": 2,
+            "maskSha256": [
+              "ca8da0df749cc38496aea149c9000d7bf73bf03e1c1b7fa9568ac9674588c2e6",
+              "5f925d625713184270433fe4876576c57495e086ee29581d809ec7bb7f468ce4"
+            ],
+            "boxes": [
+              [
+                346.34100341796875,
+                26.22645378112793,
+                639.6716918945312,
+                371.1897888183594
+              ],
+              [
+                12.959480285644531,
+                55.423580169677734,
+                315.3647155761719,
+                473.8333435058594
+              ]
+            ],
+            "scores": [
+              0.9584369659423828,
+              0.9699801802635193
+            ],
+            "outputLocations": {
+              "pred_masks": "cpu",
+              "pred_boxes": "cpu",
+              "pred_logits": "cpu",
+              "presence_logits": "cpu",
+              "semantic_seg": "cpu"
+            },
+            "visionCalls": 1,
+            "visionMilliseconds": 1264.505000025034,
+            "milliseconds": {
+              "preprocess": 114.88499999046326,
+              "inference": 6149.689999997616,
+              "postprocess": 12.310000002384186,
+              "request": 6276.884999990463,
+              "decoder": 1243.3050000071526
+            }
+          },
+          "reuse": {
+            "kind": "reuse",
+            "count": 2,
+            "maskSha256": [
+              "ca8da0df749cc38496aea149c9000d7bf73bf03e1c1b7fa9568ac9674588c2e6",
+              "5f925d625713184270433fe4876576c57495e086ee29581d809ec7bb7f468ce4"
+            ],
+            "boxes": [
+              [
+                346.3410949707031,
+                26.226497650146484,
+                639.6716918945312,
+                371.1898193359375
+              ],
+              [
+                12.959775924682617,
+                55.423580169677734,
+                315.3646240234375,
+                473.833251953125
+              ]
+            ],
+            "scores": [
+              0.9584393501281738,
+              0.9699837565422058
+            ],
+            "outputLocations": {
+              "pred_masks": "cpu",
+              "pred_boxes": "cpu",
+              "pred_logits": "cpu",
+              "presence_logits": "cpu",
+              "semantic_seg": "cpu"
+            },
+            "visionCalls": 0,
+            "visionMilliseconds": 0,
+            "sameFeatureTensors": true,
+            "decoderInputLocations": {
+              "fpn_hidden_state_0": "gpu-buffer",
+              "fpn_hidden_state_1": "gpu-buffer",
+              "fpn_hidden_state_2": "gpu-buffer"
+            },
+            "milliseconds": {
+              "preprocess": 113.46500000357628,
+              "inference": 1332.6500000059605,
+              "postprocess": 14.694999992847443,
+              "request": 1460.8100000023842,
+              "decoder": 1238.9950000047684
+            }
+          },
+          "parity": {
+            "countsExact": true,
+            "masksByteExact": true,
+            "boxesExact": false,
+            "scoresExact": false,
+            "maximumBoxDeltaPx": 0.0002956390380859375,
+            "maximumScoreDelta": 0.0000035762786865234375
+          }
+        },
+        {
+          "index": 4,
+          "prompt": "airplane",
+          "order": [
+            "full",
+            "reuse"
+          ],
+          "full": {
+            "kind": "full",
+            "count": 0,
+            "maskSha256": [],
+            "boxes": [],
+            "scores": [],
+            "outputLocations": {
+              "pred_masks": "cpu",
+              "pred_boxes": "cpu",
+              "pred_logits": "cpu",
+              "presence_logits": "cpu",
+              "semantic_seg": "cpu"
+            },
+            "visionCalls": 1,
+            "visionMilliseconds": 1609.969999998808,
+            "milliseconds": {
+              "preprocess": 112.05500000715256,
+              "inference": 6544.705000013113,
+              "postprocess": 0.09000000357627869,
+              "request": 6656.850000023842,
+              "decoder": 1323.905000001192
+            }
+          },
+          "reuse": {
+            "kind": "reuse",
+            "count": 0,
+            "maskSha256": [],
+            "boxes": [],
+            "scores": [],
+            "outputLocations": {
+              "pred_masks": "cpu",
+              "pred_boxes": "cpu",
+              "pred_logits": "cpu",
+              "presence_logits": "cpu",
+              "semantic_seg": "cpu"
+            },
+            "visionCalls": 0,
+            "visionMilliseconds": 0,
+            "sameFeatureTensors": true,
+            "decoderInputLocations": {
+              "fpn_hidden_state_0": "gpu-buffer",
+              "fpn_hidden_state_1": "gpu-buffer",
+              "fpn_hidden_state_2": "gpu-buffer"
+            },
+            "milliseconds": {
+              "preprocess": 123.08000001311302,
+              "inference": 1484.7049999833107,
+              "postprocess": 0.11000001430511475,
+              "request": 1607.8950000107288,
+              "decoder": 1405.794999986887
+            }
+          },
+          "parity": {
+            "countsExact": true,
+            "masksByteExact": true,
+            "boxesExact": true,
+            "scoresExact": true,
+            "maximumBoxDeltaPx": 0,
+            "maximumScoreDelta": 0
+          }
+        },
+        {
+          "index": 5,
+          "prompt": "cat",
+          "order": [
+            "full",
+            "reuse"
+          ],
+          "full": {
+            "kind": "full",
+            "count": 2,
+            "maskSha256": [
+              "ca8da0df749cc38496aea149c9000d7bf73bf03e1c1b7fa9568ac9674588c2e6",
+              "5f925d625713184270433fe4876576c57495e086ee29581d809ec7bb7f468ce4"
+            ],
+            "boxes": [
+              [
+                346.3410949707031,
+                26.226497650146484,
+                639.6716918945312,
+                371.1898193359375
+              ],
+              [
+                12.959775924682617,
+                55.423580169677734,
+                315.3646240234375,
+                473.833251953125
+              ]
+            ],
+            "scores": [
+              0.9584393501281738,
+              0.9699837565422058
+            ],
+            "outputLocations": {
+              "pred_masks": "cpu",
+              "pred_boxes": "cpu",
+              "pred_logits": "cpu",
+              "presence_logits": "cpu",
+              "semantic_seg": "cpu"
+            },
+            "visionCalls": 1,
+            "visionMilliseconds": 2253.905000001192,
+            "milliseconds": {
+              "preprocess": 110.8449999988079,
+              "inference": 7207.435000002384,
+              "postprocess": 16.275000005960464,
+              "request": 7334.555000007153,
+              "decoder": 1371.625
+            }
+          },
+          "reuse": {
+            "kind": "reuse",
+            "count": 2,
+            "maskSha256": [
+              "ca8da0df749cc38496aea149c9000d7bf73bf03e1c1b7fa9568ac9674588c2e6",
+              "5f925d625713184270433fe4876576c57495e086ee29581d809ec7bb7f468ce4"
+            ],
+            "boxes": [
+              [
+                346.3410949707031,
+                26.226497650146484,
+                639.6716918945312,
+                371.1898193359375
+              ],
+              [
+                12.959775924682617,
+                55.423580169677734,
+                315.3646240234375,
+                473.833251953125
+              ]
+            ],
+            "scores": [
+              0.9584393501281738,
+              0.9699837565422058
+            ],
+            "outputLocations": {
+              "pred_masks": "cpu",
+              "pred_boxes": "cpu",
+              "pred_logits": "cpu",
+              "presence_logits": "cpu",
+              "semantic_seg": "cpu"
+            },
+            "visionCalls": 0,
+            "visionMilliseconds": 0,
+            "sameFeatureTensors": true,
+            "decoderInputLocations": {
+              "fpn_hidden_state_0": "gpu-buffer",
+              "fpn_hidden_state_1": "gpu-buffer",
+              "fpn_hidden_state_2": "gpu-buffer"
+            },
+            "milliseconds": {
+              "preprocess": 111.13999998569489,
+              "inference": 1356.0399999916553,
+              "postprocess": 13.695000022649765,
+              "request": 1480.875,
+              "decoder": 1278.080000013113
+            }
+          },
+          "parity": {
+            "countsExact": true,
+            "masksByteExact": true,
+            "boxesExact": true,
+            "scoresExact": true,
+            "maximumBoxDeltaPx": 0,
+            "maximumScoreDelta": 0
+          }
+        },
+        {
+          "index": 6,
+          "prompt": "airplane",
+          "order": [
+            "reuse",
+            "full"
+          ],
+          "full": {
+            "kind": "full",
+            "count": 0,
+            "maskSha256": [],
+            "boxes": [],
+            "scores": [],
+            "outputLocations": {
+              "pred_masks": "cpu",
+              "pred_boxes": "cpu",
+              "pred_logits": "cpu",
+              "presence_logits": "cpu",
+              "semantic_seg": "cpu"
+            },
+            "visionCalls": 1,
+            "visionMilliseconds": 1395.8549999892712,
+            "milliseconds": {
+              "preprocess": 103.06999999284744,
+              "inference": 6137.625,
+              "postprocess": 0.07500001788139343,
+              "request": 6240.770000010729,
+              "decoder": 1237.8549999892712
+            }
+          },
+          "reuse": {
+            "kind": "reuse",
+            "count": 0,
+            "maskSha256": [],
+            "boxes": [],
+            "scores": [],
+            "outputLocations": {
+              "pred_masks": "cpu",
+              "pred_boxes": "cpu",
+              "pred_logits": "cpu",
+              "presence_logits": "cpu",
+              "semantic_seg": "cpu"
+            },
+            "visionCalls": 0,
+            "visionMilliseconds": 0,
+            "sameFeatureTensors": true,
+            "decoderInputLocations": {
+              "fpn_hidden_state_0": "gpu-buffer",
+              "fpn_hidden_state_1": "gpu-buffer",
+              "fpn_hidden_state_2": "gpu-buffer"
+            },
+            "milliseconds": {
+              "preprocess": 107.23000001907349,
+              "inference": 1405.119999974966,
+              "postprocess": 0.08500000834465027,
+              "request": 1512.4350000023842,
+              "decoder": 1322.7400000095367
+            }
+          },
+          "parity": {
+            "countsExact": true,
+            "masksByteExact": true,
+            "boxesExact": true,
+            "scoresExact": true,
+            "maximumBoxDeltaPx": 0,
+            "maximumScoreDelta": 0
+          }
+        }
+      ],
+      "disposedFeatureLocations": [
+        "none",
+        "none",
+        "none"
+      ],
+      "profileRemoved": true,
+      "allTrackedChromiumProcessesExited": true
+    }
+  ],
+  "fencedEncoding": [
+    {
+      "locations": [
+        "cpu",
+        "cpu",
+        "cpu"
+      ],
+      "samples": [
+        {
+          "warmup": true,
+          "apiMilliseconds": 8611.905000001192,
+          "wallUntilGpuQueueDoneMilliseconds": 8612.129999995232,
+          "afterApiReturnMilliseconds": 0.22499999403953552,
+          "locations": [
+            "cpu",
+            "cpu",
+            "cpu"
+          ]
+        },
+        {
+          "warmup": false,
+          "apiMilliseconds": 7026.504999995232,
+          "wallUntilGpuQueueDoneMilliseconds": 7027.164999991655,
+          "afterApiReturnMilliseconds": 0.6599999964237213,
+          "locations": [
+            "cpu",
+            "cpu",
+            "cpu"
+          ]
+        },
+        {
+          "warmup": false,
+          "apiMilliseconds": 5657.814999997616,
+          "wallUntilGpuQueueDoneMilliseconds": 5658.069999992847,
+          "afterApiReturnMilliseconds": 0.2549999952316284,
+          "locations": [
+            "cpu",
+            "cpu",
+            "cpu"
+          ]
+        },
+        {
+          "warmup": false,
+          "apiMilliseconds": 5191.735000014305,
+          "wallUntilGpuQueueDoneMilliseconds": 5192.030000001192,
+          "afterApiReturnMilliseconds": 0.29499998688697815,
+          "locations": [
+            "cpu",
+            "cpu",
+            "cpu"
+          ]
+        }
+      ],
+      "medianApiMilliseconds": 5657.814999997616,
+      "medianWallUntilGpuQueueDoneMilliseconds": 5658.069999992847,
+      "profileRemoved": true,
+      "allTrackedChromiumProcessesExited": true
+    },
+    {
+      "locations": [
+        "gpu-buffer",
+        "gpu-buffer",
+        "gpu-buffer"
+      ],
+      "samples": [
+        {
+          "warmup": true,
+          "apiMilliseconds": 2734.8650000095367,
+          "wallUntilGpuQueueDoneMilliseconds": 8516.745000004768,
+          "afterApiReturnMilliseconds": 5781.879999995232,
+          "locations": [
+            "gpu-buffer",
+            "gpu-buffer",
+            "gpu-buffer"
+          ]
+        },
+        {
+          "warmup": false,
+          "apiMilliseconds": 2586.785000026226,
+          "wallUntilGpuQueueDoneMilliseconds": 7824.115000009537,
+          "afterApiReturnMilliseconds": 5237.329999983311,
+          "locations": [
+            "gpu-buffer",
+            "gpu-buffer",
+            "gpu-buffer"
+          ]
+        },
+        {
+          "warmup": false,
+          "apiMilliseconds": 2171.294999986887,
+          "wallUntilGpuQueueDoneMilliseconds": 6545.3949999809265,
+          "afterApiReturnMilliseconds": 4374.0999999940395,
+          "locations": [
+            "gpu-buffer",
+            "gpu-buffer",
+            "gpu-buffer"
+          ]
+        },
+        {
+          "warmup": false,
+          "apiMilliseconds": 1598.2849999964237,
+          "wallUntilGpuQueueDoneMilliseconds": 5376.465000003576,
+          "afterApiReturnMilliseconds": 3778.1800000071526,
+          "locations": [
+            "gpu-buffer",
+            "gpu-buffer",
+            "gpu-buffer"
+          ]
+        }
+      ],
+      "medianApiMilliseconds": 2171.294999986887,
+      "medianWallUntilGpuQueueDoneMilliseconds": 6545.3949999809265,
+      "profileRemoved": true,
+      "allTrackedChromiumProcessesExited": true
+    }
+  ]
+}

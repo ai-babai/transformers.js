@@ -16,6 +16,26 @@ A fresh Chromium profile loaded the pinned Hub model in 270.70 s. Once loaded, t
 
 [Changed-code quality measurements](code-quality.json)
 
+The final implementation commit adds a test with a [373,025-byte randomly initialized detector](https://huggingface.co/ai-babai/tiny-random-Sam3Model-ONNX/tree/34b56a0394de6141cebe11f17544414864ae02f1) and clarifies the guide. Its runtime source is byte-identical to the browser-tested commit. The `commit` field in each browser measurement records the revision that actually ran.
+
+## Consecutive prompts
+
+On the same image, reuse the result of `model.get_image_features(inputs)` as `vision_features` with the next prompt’s `input_ids` and `attention_mask`. Across six interleaved pairs, the default CPU feature tensors gave a median 6.741 s full request and 1.662 s repeat request (median paired speedup 4.14×). The binary masks were identical in every pair. The largest box coordinate difference was 0.000296 px.
+
+For applications that explicitly manage GPU buffers, ONNX Runtime also accepts a per-output placement map in the model loading options:
+
+```js
+session_options: {
+  preferredOutputLocation: {
+    fpn_hidden_state_0: 'gpu-buffer',
+    fpn_hidden_state_1: 'gpu-buffer',
+    fpn_hidden_state_2: 'gpu-buffer',
+  },
+}
+```
+
+With those options, compute the image features explicitly. Keep them alive until the last prompt finishes, then call `dispose()` on every feature tensor. All three feature levels stayed on GPU. This avoided a 111,476,736-byte readback from the encoder and the corresponding copies into the decoder. Median full and repeat requests were 6.259 s and 1.471 s in that run. Each placement mode was measured in a separate profile. Standalone encoder timing with a GPU queue fence varied between runs. [Paired timings and buffer measurements](reuse-metrics.json)
+
 ## Reproduce the reference
 
 Use an HF account that already has access to [facebook/sam3](https://huggingface.co/facebook/sam3). The checkpoint is 3.44 GB. In the environment used for verification:

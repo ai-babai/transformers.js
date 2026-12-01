@@ -1,5 +1,5 @@
 {
-  "sourceCommit": "b5b0986e4f296fa5d0f4c80d3c3cd09fcfae8cbe",
+  "sourceCommit": "28c57c48ee5bdbadcedf164ed2c07444b0b8f904",
   "reference": {
     "model": "facebook/sam3",
     "revision": "3c879f39826c281e95690f02c7821c4de09afae7",
@@ -134,5 +134,8 @@
         }
       ]
     }
-  ]
+  ],
+  "browserMeasuredCommit": "b5b0986e4f296fa5d0f4c80d3c3cd09fcfae8cbe",
+  "standaloneDistSha256": "4a0a6976950a56e85bd6080e1fb09003e99b931589b6689ce6bb91f9d48bb89f",
+  "modelRevision": "b7dfd822f67e204458b255bda5e98404b599f3a4"
 }

@@ -130,7 +130,7 @@
     }
   ],
   "base": "2a09d83217d4416a1e66206e023f2d26f970c965",
-  "candidate": "b5b0986e4f296fa5d0f4c80d3c3cd09fcfae8cbe",
+  "candidate": "28c57c48ee5bdbadcedf164ed2c07444b0b8f904",
   "coverage": "Istanbul statement-start lines in the production JS diff. Includes direct inference, cached features, validation failures and postprocessing.",
   "complexity": "ESLint complexity and SonarJS S3776. CRAP uses line coverage of each changed function.",
   "modulesBefore": 461,
