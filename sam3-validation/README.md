@@ -14,7 +14,7 @@ The reference is Meta’s original model in FP32 on CPU. The browser used Q4 ONN
 
 A fresh Chromium profile loaded the pinned Hub model in 270.70 s. Once loaded, the positive and negative requests took 9.82 s and 7.53 s. The three graphs contain 773,330,560 bytes. Total page transfer reported by CDP, including redirects and headers, was 781,722,229 bytes. Sampled renderer peak RSS was 2.88 GiB; the sum of Chromium process RSS values peaked at 3.58 GiB. Shared resident pages can appear in more than one process.
 
-[Changed-code quality measurements](code-quality.json)
+[Changed-code quality measurements](code-quality.json) · [Local Node 20/22/24 CI matrix](ci.json)
 
 The final implementation commit adds a test with a [373,025-byte randomly initialized detector](https://huggingface.co/ai-babai/tiny-random-Sam3Model-ONNX/tree/34b56a0394de6141cebe11f17544414864ae02f1) and clarifies the guide. Its runtime source is byte-identical to the browser-tested commit. The `commit` field in each browser measurement records the revision that actually ran.
 

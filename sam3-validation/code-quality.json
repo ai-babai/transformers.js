@@ -188,6 +188,16 @@
       "name": "reverse detection order",
       "status": "killed",
       "observed": "AssertionError [ERR_ASSERTION]: score case 1 / image 0"
+    },
+    {
+      "name": "zero encoded prompt features",
+      "status": "killed",
+      "observed": "AssertionError [ERR_ASSERTION]: cat pred_logits \u0394=0.006923421751707792"
+    },
+    {
+      "name": "zero only reused prompt features",
+      "status": "killed",
+      "observed": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:"
     }
   ],
   "tracker": {
