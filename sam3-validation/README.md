@@ -74,3 +74,7 @@ try {
   await model.dispose();
 }
 ```
+
+## GPU feature ownership
+
+On revision `bb4a755`, Chromium WebGPU released all four internally created feature tensors once after success and after a decoder error. A text encoder error released the three image features already allocated. Caller-provided image and text caches survived decoder errors and produced the same binary masks on the next valid call. [Per-call disposal and replay results](ownership.json)

@@ -1,0 +1,2052 @@
+{
+  "modelId": "ai-babai/sam3-text-onnx",
+  "modelRevision": "b7dfd822f67e204458b255bda5e98404b599f3a4",
+  "finalBuild": {
+    "commit": "bb4a755289fdc6c246039a649f773f6fad592c59",
+    "bundleSha256": "79fbc89aab7f7d70db668252efb296f0952aad75d8c75d16200073784cf72a7e"
+  },
+  "runs": [
+    {
+      "name": "ownership-baseline",
+      "commit": "b5b0986e4f296fa5d0f4c80d3c3cd09fcfae8cbe",
+      "artifact": "packages/transformers/dist/transformers.js",
+      "bundleSha256": "4a0a6976950a56e85bd6080e1fb09003e99b931589b6689ce6bb91f9d48bb89f",
+      "chromium": "153.0.8010.12",
+      "onnxruntime": "1.31.1",
+      "os": "15.8.1",
+      "hardware": "Apple M4 Pro",
+      "gpuArchitecture": "metal-3",
+      "fixture": {
+        "sha256": "cf6f3c4befa148732c7453e0de5afab00f682427435fead2d88b07a9615cdac2",
+        "width": 640,
+        "height": 480
+      },
+      "sessions": {
+        "vision_encoder": {
+          "dtype": "q4",
+          "device": "webgpu"
+        },
+        "text_encoder": {
+          "dtype": "q4",
+          "device": "webgpu"
+        },
+        "prompt_decoder": {
+          "dtype": "q4",
+          "device": "webgpu"
+        }
+      },
+      "sessionOptions": {
+        "preferredOutputLocation": {
+          "fpn_hidden_state_0": "gpu-buffer",
+          "fpn_hidden_state_1": "gpu-buffer",
+          "fpn_hidden_state_2": "gpu-buffer",
+          "text_features": "gpu-buffer"
+        }
+      },
+      "ownership": {
+        "negativeControl": true,
+        "scenarios": [
+          {
+            "name": "fresh success",
+            "calls": [
+              "vision_encoder",
+              "text_encoder",
+              "prompt_decoder"
+            ],
+            "internalFeatures": [
+              {
+                "name": "fpn_hidden_state_0",
+                "initialLocation": "gpu-buffer",
+                "bytes": 84934656,
+                "location": "gpu-buffer",
+                "disposals": []
+              },
+              {
+                "name": "fpn_hidden_state_1",
+                "initialLocation": "gpu-buffer",
+                "bytes": 21233664,
+                "location": "gpu-buffer",
+                "disposals": []
+              },
+              {
+                "name": "fpn_hidden_state_2",
+                "initialLocation": "gpu-buffer",
+                "bytes": 5308416,
+                "location": "gpu-buffer",
+                "disposals": []
+              },
+              {
+                "name": "text_features",
+                "initialLocation": "gpu-buffer",
+                "bytes": 32768,
+                "location": "gpu-buffer",
+                "disposals": []
+              }
+            ],
+            "decoderInputs": {
+              "fpn_hidden_state_0": "gpu-buffer",
+              "fpn_hidden_state_1": "gpu-buffer",
+              "fpn_hidden_state_2": "gpu-buffer",
+              "text_features": "gpu-buffer"
+            },
+            "externalAfterForward": [],
+            "result": {
+              "masksSha256": [
+                "ca8da0df749cc38496aea149c9000d7bf73bf03e1c1b7fa9568ac9674588c2e6",
+                "5f925d625713184270433fe4876576c57495e086ee29581d809ec7bb7f468ce4"
+              ],
+              "boxes": [
+                [
+                  346.3410949707031,
+                  26.226497650146484,
+                  639.6716918945312,
+                  371.1898193359375
+                ],
+                [
+                  12.959775924682617,
+                  55.423580169677734,
+                  315.3646240234375,
+                  473.833251953125
+                ]
+              ],
+              "scores": [
+                0.9584393501281738,
+                0.9699837565422058
+              ]
+            }
+          }
+        ]
+      },
+      "profileRemoved": true,
+      "allTrackedChromiumProcessesExited": true
+    },
+    {
+      "name": "ownership-review",
+      "commit": "28c57c48ee5bdbadcedf164ed2c07444b0b8f904",
+      "artifact": "dev-esbuild-bundle",
+      "bundleSha256": "79fbc89aab7f7d70db668252efb296f0952aad75d8c75d16200073784cf72a7e",
+      "modelSourceSha256": "9a73b65b8fc2d9b29d744d7fbc0fffcb94f5f2b02d9814e09c80fb93c7b3217c",
+      "processorSourceSha256": "5b9d2d75acdb6e32316ef00ceecabb351e0bf0555ec354ce3a8d2b7200185d0b",
+      "chromium": "153.0.8010.12",
+      "onnxruntime": "1.31.1",
+      "os": "15.8.1",
+      "hardware": "Apple M4 Pro",
+      "gpuArchitecture": "metal-3",
+      "fixture": {
+        "sha256": "cf6f3c4befa148732c7453e0de5afab00f682427435fead2d88b07a9615cdac2",
+        "width": 640,
+        "height": 480
+      },
+      "sessions": {
+        "vision_encoder": {
+          "dtype": "q4",
+          "device": "webgpu"
+        },
+        "text_encoder": {
+          "dtype": "q4",
+          "device": "webgpu"
+        },
+        "prompt_decoder": {
+          "dtype": "q4",
+          "device": "webgpu"
+        }
+      },
+      "sessionOptions": {
+        "preferredOutputLocation": {
+          "fpn_hidden_state_0": "gpu-buffer",
+          "fpn_hidden_state_1": "gpu-buffer",
+          "fpn_hidden_state_2": "gpu-buffer",
+          "text_features": "gpu-buffer"
+        }
+      },
+      "ownership": {
+        "scenarios": [
+          {
+            "name": "fresh success",
+            "calls": [
+              "vision_encoder",
+              "text_encoder",
+              "prompt_decoder"
+            ],
+            "internalFeatures": [
+              {
+                "name": "fpn_hidden_state_0",
+                "initialLocation": "gpu-buffer",
+                "bytes": 84934656,
+                "location": "none",
+                "disposals": [
+                  {
+                    "before": "gpu-buffer",
+                    "after": "none"
+                  }
+                ]
+              },
+              {
+                "name": "fpn_hidden_state_1",
+                "initialLocation": "gpu-buffer",
+                "bytes": 21233664,
+                "location": "none",
+                "disposals": [
+                  {
+                    "before": "gpu-buffer",
+                    "after": "none"
+                  }
+                ]
+              },
+              {
+                "name": "fpn_hidden_state_2",
+                "initialLocation": "gpu-buffer",
+                "bytes": 5308416,
+                "location": "none",
+                "disposals": [
+                  {
+                    "before": "gpu-buffer",
+                    "after": "none"
+                  }
+                ]
+              },
+              {
+                "name": "text_features",
+                "initialLocation": "gpu-buffer",
+                "bytes": 32768,
+                "location": "none",
+                "disposals": [
+                  {
+                    "before": "gpu-buffer",
+                    "after": "none"
+                  }
+                ]
+              }
+            ],
+            "decoderInputs": {
+              "fpn_hidden_state_0": "gpu-buffer",
+              "fpn_hidden_state_1": "gpu-buffer",
+              "fpn_hidden_state_2": "gpu-buffer",
+              "text_features": "gpu-buffer"
+            },
+            "externalAfterForward": [],
+            "result": {
+              "masksSha256": [
+                "ca8da0df749cc38496aea149c9000d7bf73bf03e1c1b7fa9568ac9674588c2e6",
+                "5f925d625713184270433fe4876576c57495e086ee29581d809ec7bb7f468ce4"
+              ],
+              "boxes": [
+                [
+                  346.3410949707031,
+                  26.226497650146484,
+                  639.6716918945312,
+                  371.1898193359375
+                ],
+                [
+                  12.959775924682617,
+                  55.423580169677734,
+                  315.3646240234375,
+                  473.833251953125
+                ]
+              ],
+              "scores": [
+                0.9584393501281738,
+                0.9699837565422058
+              ]
+            }
+          },
+          {
+            "name": "caller vision cache success",
+            "calls": [
+              "text_encoder",
+              "prompt_decoder"
+            ],
+            "internalFeatures": [
+              {
+                "name": "text_features",
+                "initialLocation": "gpu-buffer",
+                "bytes": 32768,
+                "location": "none",
+                "disposals": [
+                  {
+                    "before": "gpu-buffer",
+                    "after": "none"
+                  }
+                ]
+              }
+            ],
+            "decoderInputs": {
+              "fpn_hidden_state_0": "gpu-buffer",
+              "fpn_hidden_state_1": "gpu-buffer",
+              "fpn_hidden_state_2": "gpu-buffer",
+              "text_features": "gpu-buffer"
+            },
+            "externalAfterForward": [
+              {
+                "name": "fpn_hidden_state_0",
+                "initialLocation": "gpu-buffer",
+                "bytes": 84934656,
+                "location": "gpu-buffer",
+                "disposals": []
+              },
+              {
+                "name": "fpn_hidden_state_1",
+                "initialLocation": "gpu-buffer",
+                "bytes": 21233664,
+                "location": "gpu-buffer",
+                "disposals": []
+              },
+              {
+                "name": "fpn_hidden_state_2",
+                "initialLocation": "gpu-buffer",
+                "bytes": 5308416,
+                "location": "gpu-buffer",
+                "disposals": []
+              },
+              {
+                "name": "text_features",
+                "initialLocation": "gpu-buffer",
+                "bytes": 32768,
+                "location": "gpu-buffer",
+                "disposals": []
+              }
+            ],
+            "result": {
+              "masksSha256": [
+                "ca8da0df749cc38496aea149c9000d7bf73bf03e1c1b7fa9568ac9674588c2e6",
+                "5f925d625713184270433fe4876576c57495e086ee29581d809ec7bb7f468ce4"
+              ],
+              "boxes": [
+                [
+                  346.3410949707031,
+                  26.226497650146484,
+                  639.6716918945312,
+                  371.1898193359375
+                ],
+                [
+                  12.959775924682617,
+                  55.423580169677734,
+                  315.3646240234375,
+                  473.833251953125
+                ]
+              ],
+              "scores": [
+                0.9584393501281738,
+                0.9699837565422058
+              ]
+            },
+            "parity": {
+              "maskHashesExact": true,
+              "maximumBoxDeltaPx": 0,
+              "maximumScoreDelta": 0
+            }
+          },
+          {
+            "name": "caller vision cache injected decoder error",
+            "failure": "injected decoder",
+            "calls": [
+              "text_encoder",
+              "prompt_decoder"
+            ],
+            "internalFeatures": [
+              {
+                "name": "text_features",
+                "initialLocation": "gpu-buffer",
+                "bytes": 32768,
+                "location": "none",
+                "disposals": [
+                  {
+                    "before": "gpu-buffer",
+                    "after": "none"
+                  }
+                ]
+              }
+            ],
+            "decoderInputs": {
+              "fpn_hidden_state_0": "gpu-buffer",
+              "fpn_hidden_state_1": "gpu-buffer",
+              "fpn_hidden_state_2": "gpu-buffer",
+              "text_features": "gpu-buffer"
+            },
+            "externalAfterForward": [
+              {
+                "name": "fpn_hidden_state_0",
+                "initialLocation": "gpu-buffer",
+                "bytes": 84934656,
+                "location": "gpu-buffer",
+                "disposals": []
+              },
+              {
+                "name": "fpn_hidden_state_1",
+                "initialLocation": "gpu-buffer",
+                "bytes": 21233664,
+                "location": "gpu-buffer",
+                "disposals": []
+              },
+              {
+                "name": "fpn_hidden_state_2",
+                "initialLocation": "gpu-buffer",
+                "bytes": 5308416,
+                "location": "gpu-buffer",
+                "disposals": []
+              },
+              {
+                "name": "text_features",
+                "initialLocation": "gpu-buffer",
+                "bytes": 32768,
+                "location": "gpu-buffer",
+                "disposals": []
+              }
+            ],
+            "error": "Error: test decoder rejection"
+          },
+          {
+            "name": "caller vision cache replay after error",
+            "calls": [
+              "text_encoder",
+              "prompt_decoder"
+            ],
+            "internalFeatures": [
+              {
+                "name": "text_features",
+                "initialLocation": "gpu-buffer",
+                "bytes": 32768,
+                "location": "none",
+                "disposals": [
+                  {
+                    "before": "gpu-buffer",
+                    "after": "none"
+                  }
+                ]
+              }
+            ],
+            "decoderInputs": {
+              "fpn_hidden_state_0": "gpu-buffer",
+              "fpn_hidden_state_1": "gpu-buffer",
+              "fpn_hidden_state_2": "gpu-buffer",
+              "text_features": "gpu-buffer"
+            },
+            "externalAfterForward": [
+              {
+                "name": "fpn_hidden_state_0",
+                "initialLocation": "gpu-buffer",
+                "bytes": 84934656,
+                "location": "gpu-buffer",
+                "disposals": []
+              },
+              {
+                "name": "fpn_hidden_state_1",
+                "initialLocation": "gpu-buffer",
+                "bytes": 21233664,
+                "location": "gpu-buffer",
+                "disposals": []
+              },
+              {
+                "name": "fpn_hidden_state_2",
+                "initialLocation": "gpu-buffer",
+                "bytes": 5308416,
+                "location": "gpu-buffer",
+                "disposals": []
+              },
+              {
+                "name": "text_features",
+                "initialLocation": "gpu-buffer",
+                "bytes": 32768,
+                "location": "gpu-buffer",
+                "disposals": []
+              }
+            ],
+            "result": {
+              "masksSha256": [
+                "ca8da0df749cc38496aea149c9000d7bf73bf03e1c1b7fa9568ac9674588c2e6",
+                "5f925d625713184270433fe4876576c57495e086ee29581d809ec7bb7f468ce4"
+              ],
+              "boxes": [
+                [
+                  346.3410949707031,
+                  26.226497650146484,
+                  639.6716918945312,
+                  371.1898193359375
+                ],
+                [
+                  12.959775924682617,
+                  55.423580169677734,
+                  315.3646240234375,
+                  473.833251953125
+                ]
+              ],
+              "scores": [
+                0.9584393501281738,
+                0.9699837565422058
+              ]
+            },
+            "parity": {
+              "maskHashesExact": true,
+              "maximumBoxDeltaPx": 0,
+              "maximumScoreDelta": 0
+            }
+          },
+          {
+            "name": "caller text cache success",
+            "calls": [
+              "vision_encoder",
+              "prompt_decoder"
+            ],
+            "internalFeatures": [
+              {
+                "name": "fpn_hidden_state_0",
+                "initialLocation": "gpu-buffer",
+                "bytes": 84934656,
+                "location": "none",
+                "disposals": [
+                  {
+                    "before": "gpu-buffer",
+                    "after": "none"
+                  }
+                ]
+              },
+              {
+                "name": "fpn_hidden_state_1",
+                "initialLocation": "gpu-buffer",
+                "bytes": 21233664,
+                "location": "none",
+                "disposals": [
+                  {
+                    "before": "gpu-buffer",
+                    "after": "none"
+                  }
+                ]
+              },
+              {
+                "name": "fpn_hidden_state_2",
+                "initialLocation": "gpu-buffer",
+                "bytes": 5308416,
+                "location": "none",
+                "disposals": [
+                  {
+                    "before": "gpu-buffer",
+                    "after": "none"
+                  }
+                ]
+              }
+            ],
+            "decoderInputs": {
+              "fpn_hidden_state_0": "gpu-buffer",
+              "fpn_hidden_state_1": "gpu-buffer",
+              "fpn_hidden_state_2": "gpu-buffer",
+              "text_features": "gpu-buffer"
+            },
+            "externalAfterForward": [
+              {
+                "name": "fpn_hidden_state_0",
+                "initialLocation": "gpu-buffer",
+                "bytes": 84934656,
+                "location": "gpu-buffer",
+                "disposals": []
+              },
+              {
+                "name": "fpn_hidden_state_1",
+                "initialLocation": "gpu-buffer",
+                "bytes": 21233664,
+                "location": "gpu-buffer",
+                "disposals": []
+              },
+              {
+                "name": "fpn_hidden_state_2",
+                "initialLocation": "gpu-buffer",
+                "bytes": 5308416,
+                "location": "gpu-buffer",
+                "disposals": []
+              },
+              {
+                "name": "text_features",
+                "initialLocation": "gpu-buffer",
+                "bytes": 32768,
+                "location": "gpu-buffer",
+                "disposals": []
+              }
+            ],
+            "result": {
+              "masksSha256": [
+                "ca8da0df749cc38496aea149c9000d7bf73bf03e1c1b7fa9568ac9674588c2e6",
+                "5f925d625713184270433fe4876576c57495e086ee29581d809ec7bb7f468ce4"
+              ],
+              "boxes": [
+                [
+                  346.3410949707031,
+                  26.226497650146484,
+                  639.6716918945312,
+                  371.1898193359375
+                ],
+                [
+                  12.959775924682617,
+                  55.423580169677734,
+                  315.3646240234375,
+                  473.833251953125
+                ]
+              ],
+              "scores": [
+                0.9584393501281738,
+                0.9699837565422058
+              ]
+            },
+            "parity": {
+              "maskHashesExact": true,
+              "maximumBoxDeltaPx": 0,
+              "maximumScoreDelta": 0
+            }
+          },
+          {
+            "name": "caller text cache injected decoder error",
+            "failure": "injected decoder",
+            "calls": [
+              "vision_encoder",
+              "prompt_decoder"
+            ],
+            "internalFeatures": [
+              {
+                "name": "fpn_hidden_state_0",
+                "initialLocation": "gpu-buffer",
+                "bytes": 84934656,
+                "location": "none",
+                "disposals": [
+                  {
+                    "before": "gpu-buffer",
+                    "after": "none"
+                  }
+                ]
+              },
+              {
+                "name": "fpn_hidden_state_1",
+                "initialLocation": "gpu-buffer",
+                "bytes": 21233664,
+                "location": "none",
+                "disposals": [
+                  {
+                    "before": "gpu-buffer",
+                    "after": "none"
+                  }
+                ]
+              },
+              {
+                "name": "fpn_hidden_state_2",
+                "initialLocation": "gpu-buffer",
+                "bytes": 5308416,
+                "location": "none",
+                "disposals": [
+                  {
+                    "before": "gpu-buffer",
+                    "after": "none"
+                  }
+                ]
+              }
+            ],
+            "decoderInputs": {
+              "fpn_hidden_state_0": "gpu-buffer",
+              "fpn_hidden_state_1": "gpu-buffer",
+              "fpn_hidden_state_2": "gpu-buffer",
+              "text_features": "gpu-buffer"
+            },
+            "externalAfterForward": [
+              {
+                "name": "fpn_hidden_state_0",
+                "initialLocation": "gpu-buffer",
+                "bytes": 84934656,
+                "location": "gpu-buffer",
+                "disposals": []
+              },
+              {
+                "name": "fpn_hidden_state_1",
+                "initialLocation": "gpu-buffer",
+                "bytes": 21233664,
+                "location": "gpu-buffer",
+                "disposals": []
+              },
+              {
+                "name": "fpn_hidden_state_2",
+                "initialLocation": "gpu-buffer",
+                "bytes": 5308416,
+                "location": "gpu-buffer",
+                "disposals": []
+              },
+              {
+                "name": "text_features",
+                "initialLocation": "gpu-buffer",
+                "bytes": 32768,
+                "location": "gpu-buffer",
+                "disposals": []
+              }
+            ],
+            "error": "Error: test decoder rejection"
+          },
+          {
+            "name": "caller text cache replay after error",
+            "calls": [
+              "vision_encoder",
+              "prompt_decoder"
+            ],
+            "internalFeatures": [
+              {
+                "name": "fpn_hidden_state_0",
+                "initialLocation": "gpu-buffer",
+                "bytes": 84934656,
+                "location": "none",
+                "disposals": [
+                  {
+                    "before": "gpu-buffer",
+                    "after": "none"
+                  }
+                ]
+              },
+              {
+                "name": "fpn_hidden_state_1",
+                "initialLocation": "gpu-buffer",
+                "bytes": 21233664,
+                "location": "none",
+                "disposals": [
+                  {
+                    "before": "gpu-buffer",
+                    "after": "none"
+                  }
+                ]
+              },
+              {
+                "name": "fpn_hidden_state_2",
+                "initialLocation": "gpu-buffer",
+                "bytes": 5308416,
+                "location": "none",
+                "disposals": [
+                  {
+                    "before": "gpu-buffer",
+                    "after": "none"
+                  }
+                ]
+              }
+            ],
+            "decoderInputs": {
+              "fpn_hidden_state_0": "gpu-buffer",
+              "fpn_hidden_state_1": "gpu-buffer",
+              "fpn_hidden_state_2": "gpu-buffer",
+              "text_features": "gpu-buffer"
+            },
+            "externalAfterForward": [
+              {
+                "name": "fpn_hidden_state_0",
+                "initialLocation": "gpu-buffer",
+                "bytes": 84934656,
+                "location": "gpu-buffer",
+                "disposals": []
+              },
+              {
+                "name": "fpn_hidden_state_1",
+                "initialLocation": "gpu-buffer",
+                "bytes": 21233664,
+                "location": "gpu-buffer",
+                "disposals": []
+              },
+              {
+                "name": "fpn_hidden_state_2",
+                "initialLocation": "gpu-buffer",
+                "bytes": 5308416,
+                "location": "gpu-buffer",
+                "disposals": []
+              },
+              {
+                "name": "text_features",
+                "initialLocation": "gpu-buffer",
+                "bytes": 32768,
+                "location": "gpu-buffer",
+                "disposals": []
+              }
+            ],
+            "result": {
+              "masksSha256": [
+                "ca8da0df749cc38496aea149c9000d7bf73bf03e1c1b7fa9568ac9674588c2e6",
+                "5f925d625713184270433fe4876576c57495e086ee29581d809ec7bb7f468ce4"
+              ],
+              "boxes": [
+                [
+                  346.34100341796875,
+                  26.22645378112793,
+                  639.6716918945312,
+                  371.1897888183594
+                ],
+                [
+                  12.959480285644531,
+                  55.423580169677734,
+                  315.3647155761719,
+                  473.8333435058594
+                ]
+              ],
+              "scores": [
+                0.9584369659423828,
+                0.9699801802635193
+              ]
+            },
+            "parity": {
+              "maskHashesExact": true,
+              "maximumBoxDeltaPx": 0.0002956390380859375,
+              "maximumScoreDelta": 0.0000035762786865234375
+            }
+          },
+          {
+            "name": "both caller caches success",
+            "calls": [
+              "prompt_decoder"
+            ],
+            "internalFeatures": [],
+            "decoderInputs": {
+              "fpn_hidden_state_0": "gpu-buffer",
+              "fpn_hidden_state_1": "gpu-buffer",
+              "fpn_hidden_state_2": "gpu-buffer",
+              "text_features": "gpu-buffer"
+            },
+            "externalAfterForward": [
+              {
+                "name": "fpn_hidden_state_0",
+                "initialLocation": "gpu-buffer",
+                "bytes": 84934656,
+                "location": "gpu-buffer",
+                "disposals": []
+              },
+              {
+                "name": "fpn_hidden_state_1",
+                "initialLocation": "gpu-buffer",
+                "bytes": 21233664,
+                "location": "gpu-buffer",
+                "disposals": []
+              },
+              {
+                "name": "fpn_hidden_state_2",
+                "initialLocation": "gpu-buffer",
+                "bytes": 5308416,
+                "location": "gpu-buffer",
+                "disposals": []
+              },
+              {
+                "name": "text_features",
+                "initialLocation": "gpu-buffer",
+                "bytes": 32768,
+                "location": "gpu-buffer",
+                "disposals": []
+              }
+            ],
+            "result": {
+              "masksSha256": [
+                "ca8da0df749cc38496aea149c9000d7bf73bf03e1c1b7fa9568ac9674588c2e6",
+                "5f925d625713184270433fe4876576c57495e086ee29581d809ec7bb7f468ce4"
+              ],
+              "boxes": [
+                [
+                  346.3410949707031,
+                  26.226497650146484,
+                  639.6716918945312,
+                  371.1898193359375
+                ],
+                [
+                  12.959775924682617,
+                  55.423580169677734,
+                  315.3646240234375,
+                  473.833251953125
+                ]
+              ],
+              "scores": [
+                0.9584393501281738,
+                0.9699837565422058
+              ]
+            },
+            "parity": {
+              "maskHashesExact": true,
+              "maximumBoxDeltaPx": 0,
+              "maximumScoreDelta": 0
+            }
+          },
+          {
+            "name": "fresh native decoder error",
+            "failure": "decoder",
+            "calls": [
+              "vision_encoder",
+              "text_encoder",
+              "prompt_decoder"
+            ],
+            "internalFeatures": [
+              {
+                "name": "fpn_hidden_state_0",
+                "initialLocation": "gpu-buffer",
+                "bytes": 84934656,
+                "location": "none",
+                "disposals": [
+                  {
+                    "before": "gpu-buffer",
+                    "after": "none"
+                  }
+                ]
+              },
+              {
+                "name": "fpn_hidden_state_1",
+                "initialLocation": "gpu-buffer",
+                "bytes": 21233664,
+                "location": "none",
+                "disposals": [
+                  {
+                    "before": "gpu-buffer",
+                    "after": "none"
+                  }
+                ]
+              },
+              {
+                "name": "fpn_hidden_state_2",
+                "initialLocation": "gpu-buffer",
+                "bytes": 5308416,
+                "location": "none",
+                "disposals": [
+                  {
+                    "before": "gpu-buffer",
+                    "after": "none"
+                  }
+                ]
+              },
+              {
+                "name": "text_features",
+                "initialLocation": "gpu-buffer",
+                "bytes": 32768,
+                "location": "none",
+                "disposals": [
+                  {
+                    "before": "gpu-buffer",
+                    "after": "none"
+                  }
+                ]
+              }
+            ],
+            "decoderInputs": {
+              "fpn_hidden_state_0": "gpu-buffer",
+              "fpn_hidden_state_1": "gpu-buffer",
+              "fpn_hidden_state_2": "gpu-buffer",
+              "text_features": "gpu-buffer"
+            },
+            "externalAfterForward": [
+              {
+                "name": "fpn_hidden_state_0",
+                "initialLocation": "gpu-buffer",
+                "bytes": 84934656,
+                "location": "gpu-buffer",
+                "disposals": []
+              },
+              {
+                "name": "fpn_hidden_state_1",
+                "initialLocation": "gpu-buffer",
+                "bytes": 21233664,
+                "location": "gpu-buffer",
+                "disposals": []
+              },
+              {
+                "name": "fpn_hidden_state_2",
+                "initialLocation": "gpu-buffer",
+                "bytes": 5308416,
+                "location": "gpu-buffer",
+                "disposals": []
+              },
+              {
+                "name": "text_features",
+                "initialLocation": "gpu-buffer",
+                "bytes": 32768,
+                "location": "gpu-buffer",
+                "disposals": []
+              }
+            ],
+            "error": "Error: failed to call OrtRun(). ERROR_CODE: 2, ERROR_MESSAGE: Got invalid dimensions for input: attention_mask for the following indices\n index: 1 Got: 31 Expected: 32\n Please fix either the inputs/outputs or the model."
+          }
+        ],
+        "externalBeforeCallerDispose": [
+          {
+            "name": "fpn_hidden_state_0",
+            "initialLocation": "gpu-buffer",
+            "bytes": 84934656,
+            "location": "gpu-buffer",
+            "disposals": []
+          },
+          {
+            "name": "fpn_hidden_state_1",
+            "initialLocation": "gpu-buffer",
+            "bytes": 21233664,
+            "location": "gpu-buffer",
+            "disposals": []
+          },
+          {
+            "name": "fpn_hidden_state_2",
+            "initialLocation": "gpu-buffer",
+            "bytes": 5308416,
+            "location": "gpu-buffer",
+            "disposals": []
+          },
+          {
+            "name": "text_features",
+            "initialLocation": "gpu-buffer",
+            "bytes": 32768,
+            "location": "gpu-buffer",
+            "disposals": []
+          }
+        ],
+        "externalAfterCallerDispose": [
+          {
+            "name": "fpn_hidden_state_0",
+            "initialLocation": "gpu-buffer",
+            "bytes": 84934656,
+            "location": "none",
+            "disposals": [
+              {
+                "before": "gpu-buffer",
+                "after": "none"
+              }
+            ]
+          },
+          {
+            "name": "fpn_hidden_state_1",
+            "initialLocation": "gpu-buffer",
+            "bytes": 21233664,
+            "location": "none",
+            "disposals": [
+              {
+                "before": "gpu-buffer",
+                "after": "none"
+              }
+            ]
+          },
+          {
+            "name": "fpn_hidden_state_2",
+            "initialLocation": "gpu-buffer",
+            "bytes": 5308416,
+            "location": "none",
+            "disposals": [
+              {
+                "before": "gpu-buffer",
+                "after": "none"
+              }
+            ]
+          },
+          {
+            "name": "text_features",
+            "initialLocation": "gpu-buffer",
+            "bytes": 32768,
+            "location": "none",
+            "disposals": [
+              {
+                "before": "gpu-buffer",
+                "after": "none"
+              }
+            ]
+          }
+        ]
+      },
+      "profileRemoved": true,
+      "allTrackedChromiumProcessesExited": true
+    },
+    {
+      "name": "ownership-review-native-text",
+      "commit": "28c57c48ee5bdbadcedf164ed2c07444b0b8f904",
+      "artifact": "dev-esbuild-bundle",
+      "bundleSha256": "79fbc89aab7f7d70db668252efb296f0952aad75d8c75d16200073784cf72a7e",
+      "modelSourceSha256": "9a73b65b8fc2d9b29d744d7fbc0fffcb94f5f2b02d9814e09c80fb93c7b3217c",
+      "processorSourceSha256": "5b9d2d75acdb6e32316ef00ceecabb351e0bf0555ec354ce3a8d2b7200185d0b",
+      "chromium": "153.0.8010.12",
+      "onnxruntime": "1.31.1",
+      "os": "15.8.1",
+      "hardware": "Apple M4 Pro",
+      "gpuArchitecture": "metal-3",
+      "fixture": {
+        "sha256": "cf6f3c4befa148732c7453e0de5afab00f682427435fead2d88b07a9615cdac2",
+        "width": 640,
+        "height": 480
+      },
+      "sessions": {
+        "vision_encoder": {
+          "dtype": "q4",
+          "device": "webgpu"
+        },
+        "text_encoder": {
+          "dtype": "q4",
+          "device": "webgpu"
+        },
+        "prompt_decoder": {
+          "dtype": "q4",
+          "device": "webgpu"
+        }
+      },
+      "sessionOptions": {
+        "preferredOutputLocation": {
+          "fpn_hidden_state_0": "gpu-buffer",
+          "fpn_hidden_state_1": "gpu-buffer",
+          "fpn_hidden_state_2": "gpu-buffer",
+          "text_features": "gpu-buffer"
+        }
+      },
+      "ownership": {
+        "scenarios": [
+          {
+            "name": "fresh native text encoder error",
+            "failure": "text",
+            "calls": [
+              "vision_encoder",
+              "text_encoder"
+            ],
+            "internalFeatures": [
+              {
+                "name": "fpn_hidden_state_0",
+                "initialLocation": "gpu-buffer",
+                "bytes": 84934656,
+                "location": "none",
+                "disposals": [
+                  {
+                    "before": "gpu-buffer",
+                    "after": "none"
+                  }
+                ]
+              },
+              {
+                "name": "fpn_hidden_state_1",
+                "initialLocation": "gpu-buffer",
+                "bytes": 21233664,
+                "location": "none",
+                "disposals": [
+                  {
+                    "before": "gpu-buffer",
+                    "after": "none"
+                  }
+                ]
+              },
+              {
+                "name": "fpn_hidden_state_2",
+                "initialLocation": "gpu-buffer",
+                "bytes": 5308416,
+                "location": "none",
+                "disposals": [
+                  {
+                    "before": "gpu-buffer",
+                    "after": "none"
+                  }
+                ]
+              }
+            ],
+            "externalAfterForward": [],
+            "error": "Error: failed to call OrtRun(). ERROR_CODE: 2, ERROR_MESSAGE: Got invalid dimensions for input: input_ids for the following indices\n index: 1 Got: 31 Expected: 32\n Please fix either the inputs/outputs or the model."
+          }
+        ]
+      },
+      "profileRemoved": true,
+      "allTrackedChromiumProcessesExited": true
+    },
+    {
+      "name": "ownership-review-native-caches",
+      "commit": "28c57c48ee5bdbadcedf164ed2c07444b0b8f904",
+      "artifact": "dev-esbuild-bundle",
+      "bundleSha256": "79fbc89aab7f7d70db668252efb296f0952aad75d8c75d16200073784cf72a7e",
+      "modelSourceSha256": "9a73b65b8fc2d9b29d744d7fbc0fffcb94f5f2b02d9814e09c80fb93c7b3217c",
+      "processorSourceSha256": "5b9d2d75acdb6e32316ef00ceecabb351e0bf0555ec354ce3a8d2b7200185d0b",
+      "chromium": "153.0.8010.12",
+      "onnxruntime": "1.31.1",
+      "os": "15.8.1",
+      "hardware": "Apple M4 Pro",
+      "gpuArchitecture": "metal-3",
+      "fixture": {
+        "sha256": "cf6f3c4befa148732c7453e0de5afab00f682427435fead2d88b07a9615cdac2",
+        "width": 640,
+        "height": 480
+      },
+      "sessions": {
+        "vision_encoder": {
+          "dtype": "q4",
+          "device": "webgpu"
+        },
+        "text_encoder": {
+          "dtype": "q4",
+          "device": "webgpu"
+        },
+        "prompt_decoder": {
+          "dtype": "q4",
+          "device": "webgpu"
+        }
+      },
+      "sessionOptions": {
+        "preferredOutputLocation": {
+          "fpn_hidden_state_0": "gpu-buffer",
+          "fpn_hidden_state_1": "gpu-buffer",
+          "fpn_hidden_state_2": "gpu-buffer",
+          "text_features": "gpu-buffer"
+        }
+      },
+      "ownership": {
+        "scenarios": [
+          {
+            "name": "fresh success",
+            "calls": [
+              "vision_encoder",
+              "text_encoder",
+              "prompt_decoder"
+            ],
+            "internalFeatures": [
+              {
+                "name": "fpn_hidden_state_0",
+                "initialLocation": "gpu-buffer",
+                "bytes": 84934656,
+                "location": "none",
+                "disposals": [
+                  {
+                    "before": "gpu-buffer",
+                    "after": "none"
+                  }
+                ]
+              },
+              {
+                "name": "fpn_hidden_state_1",
+                "initialLocation": "gpu-buffer",
+                "bytes": 21233664,
+                "location": "none",
+                "disposals": [
+                  {
+                    "before": "gpu-buffer",
+                    "after": "none"
+                  }
+                ]
+              },
+              {
+                "name": "fpn_hidden_state_2",
+                "initialLocation": "gpu-buffer",
+                "bytes": 5308416,
+                "location": "none",
+                "disposals": [
+                  {
+                    "before": "gpu-buffer",
+                    "after": "none"
+                  }
+                ]
+              },
+              {
+                "name": "text_features",
+                "initialLocation": "gpu-buffer",
+                "bytes": 32768,
+                "location": "none",
+                "disposals": [
+                  {
+                    "before": "gpu-buffer",
+                    "after": "none"
+                  }
+                ]
+              }
+            ],
+            "decoderInputs": {
+              "fpn_hidden_state_0": "gpu-buffer",
+              "fpn_hidden_state_1": "gpu-buffer",
+              "fpn_hidden_state_2": "gpu-buffer",
+              "text_features": "gpu-buffer"
+            },
+            "externalAfterForward": [],
+            "result": {
+              "masksSha256": [
+                "ca8da0df749cc38496aea149c9000d7bf73bf03e1c1b7fa9568ac9674588c2e6",
+                "5f925d625713184270433fe4876576c57495e086ee29581d809ec7bb7f468ce4"
+              ],
+              "boxes": [
+                [
+                  346.3410949707031,
+                  26.226497650146484,
+                  639.6716918945312,
+                  371.1898193359375
+                ],
+                [
+                  12.959775924682617,
+                  55.423580169677734,
+                  315.3646240234375,
+                  473.833251953125
+                ]
+              ],
+              "scores": [
+                0.9584393501281738,
+                0.9699837565422058
+              ]
+            }
+          },
+          {
+            "name": "caller vision cache success",
+            "calls": [
+              "text_encoder",
+              "prompt_decoder"
+            ],
+            "internalFeatures": [
+              {
+                "name": "text_features",
+                "initialLocation": "gpu-buffer",
+                "bytes": 32768,
+                "location": "none",
+                "disposals": [
+                  {
+                    "before": "gpu-buffer",
+                    "after": "none"
+                  }
+                ]
+              }
+            ],
+            "decoderInputs": {
+              "fpn_hidden_state_0": "gpu-buffer",
+              "fpn_hidden_state_1": "gpu-buffer",
+              "fpn_hidden_state_2": "gpu-buffer",
+              "text_features": "gpu-buffer"
+            },
+            "externalAfterForward": [
+              {
+                "name": "fpn_hidden_state_0",
+                "initialLocation": "gpu-buffer",
+                "bytes": 84934656,
+                "location": "gpu-buffer",
+                "disposals": []
+              },
+              {
+                "name": "fpn_hidden_state_1",
+                "initialLocation": "gpu-buffer",
+                "bytes": 21233664,
+                "location": "gpu-buffer",
+                "disposals": []
+              },
+              {
+                "name": "fpn_hidden_state_2",
+                "initialLocation": "gpu-buffer",
+                "bytes": 5308416,
+                "location": "gpu-buffer",
+                "disposals": []
+              },
+              {
+                "name": "text_features",
+                "initialLocation": "gpu-buffer",
+                "bytes": 32768,
+                "location": "gpu-buffer",
+                "disposals": []
+              }
+            ],
+            "result": {
+              "masksSha256": [
+                "ca8da0df749cc38496aea149c9000d7bf73bf03e1c1b7fa9568ac9674588c2e6",
+                "5f925d625713184270433fe4876576c57495e086ee29581d809ec7bb7f468ce4"
+              ],
+              "boxes": [
+                [
+                  346.34100341796875,
+                  26.22645378112793,
+                  639.6716918945312,
+                  371.1897888183594
+                ],
+                [
+                  12.959480285644531,
+                  55.423580169677734,
+                  315.3647155761719,
+                  473.8333435058594
+                ]
+              ],
+              "scores": [
+                0.9584369659423828,
+                0.9699801802635193
+              ]
+            },
+            "parity": {
+              "maskHashesExact": true,
+              "maximumBoxDeltaPx": 0.0002956390380859375,
+              "maximumScoreDelta": 0.0000035762786865234375
+            }
+          },
+          {
+            "name": "caller vision cache decoder error",
+            "failure": "decoder",
+            "calls": [
+              "text_encoder",
+              "prompt_decoder"
+            ],
+            "internalFeatures": [
+              {
+                "name": "text_features",
+                "initialLocation": "gpu-buffer",
+                "bytes": 32768,
+                "location": "none",
+                "disposals": [
+                  {
+                    "before": "gpu-buffer",
+                    "after": "none"
+                  }
+                ]
+              }
+            ],
+            "decoderInputs": {
+              "fpn_hidden_state_0": "gpu-buffer",
+              "fpn_hidden_state_1": "gpu-buffer",
+              "fpn_hidden_state_2": "gpu-buffer",
+              "text_features": "gpu-buffer"
+            },
+            "externalAfterForward": [
+              {
+                "name": "fpn_hidden_state_0",
+                "initialLocation": "gpu-buffer",
+                "bytes": 84934656,
+                "location": "gpu-buffer",
+                "disposals": []
+              },
+              {
+                "name": "fpn_hidden_state_1",
+                "initialLocation": "gpu-buffer",
+                "bytes": 21233664,
+                "location": "gpu-buffer",
+                "disposals": []
+              },
+              {
+                "name": "fpn_hidden_state_2",
+                "initialLocation": "gpu-buffer",
+                "bytes": 5308416,
+                "location": "gpu-buffer",
+                "disposals": []
+              },
+              {
+                "name": "text_features",
+                "initialLocation": "gpu-buffer",
+                "bytes": 32768,
+                "location": "gpu-buffer",
+                "disposals": []
+              }
+            ],
+            "error": "Error: failed to call OrtRun(). ERROR_CODE: 2, ERROR_MESSAGE: Got invalid dimensions for input: attention_mask for the following indices\n index: 1 Got: 31 Expected: 32\n Please fix either the inputs/outputs or the model."
+          },
+          {
+            "name": "caller vision cache replay after error",
+            "calls": [
+              "text_encoder",
+              "prompt_decoder"
+            ],
+            "internalFeatures": [
+              {
+                "name": "text_features",
+                "initialLocation": "gpu-buffer",
+                "bytes": 32768,
+                "location": "none",
+                "disposals": [
+                  {
+                    "before": "gpu-buffer",
+                    "after": "none"
+                  }
+                ]
+              }
+            ],
+            "decoderInputs": {
+              "fpn_hidden_state_0": "gpu-buffer",
+              "fpn_hidden_state_1": "gpu-buffer",
+              "fpn_hidden_state_2": "gpu-buffer",
+              "text_features": "gpu-buffer"
+            },
+            "externalAfterForward": [
+              {
+                "name": "fpn_hidden_state_0",
+                "initialLocation": "gpu-buffer",
+                "bytes": 84934656,
+                "location": "gpu-buffer",
+                "disposals": []
+              },
+              {
+                "name": "fpn_hidden_state_1",
+                "initialLocation": "gpu-buffer",
+                "bytes": 21233664,
+                "location": "gpu-buffer",
+                "disposals": []
+              },
+              {
+                "name": "fpn_hidden_state_2",
+                "initialLocation": "gpu-buffer",
+                "bytes": 5308416,
+                "location": "gpu-buffer",
+                "disposals": []
+              },
+              {
+                "name": "text_features",
+                "initialLocation": "gpu-buffer",
+                "bytes": 32768,
+                "location": "gpu-buffer",
+                "disposals": []
+              }
+            ],
+            "result": {
+              "masksSha256": [
+                "ca8da0df749cc38496aea149c9000d7bf73bf03e1c1b7fa9568ac9674588c2e6",
+                "5f925d625713184270433fe4876576c57495e086ee29581d809ec7bb7f468ce4"
+              ],
+              "boxes": [
+                [
+                  346.3410949707031,
+                  26.226497650146484,
+                  639.6716918945312,
+                  371.1898193359375
+                ],
+                [
+                  12.959775924682617,
+                  55.423580169677734,
+                  315.3646240234375,
+                  473.833251953125
+                ]
+              ],
+              "scores": [
+                0.9584393501281738,
+                0.9699837565422058
+              ]
+            },
+            "parity": {
+              "maskHashesExact": true,
+              "maximumBoxDeltaPx": 0,
+              "maximumScoreDelta": 0
+            }
+          },
+          {
+            "name": "caller text cache success",
+            "calls": [
+              "vision_encoder",
+              "prompt_decoder"
+            ],
+            "internalFeatures": [
+              {
+                "name": "fpn_hidden_state_0",
+                "initialLocation": "gpu-buffer",
+                "bytes": 84934656,
+                "location": "none",
+                "disposals": [
+                  {
+                    "before": "gpu-buffer",
+                    "after": "none"
+                  }
+                ]
+              },
+              {
+                "name": "fpn_hidden_state_1",
+                "initialLocation": "gpu-buffer",
+                "bytes": 21233664,
+                "location": "none",
+                "disposals": [
+                  {
+                    "before": "gpu-buffer",
+                    "after": "none"
+                  }
+                ]
+              },
+              {
+                "name": "fpn_hidden_state_2",
+                "initialLocation": "gpu-buffer",
+                "bytes": 5308416,
+                "location": "none",
+                "disposals": [
+                  {
+                    "before": "gpu-buffer",
+                    "after": "none"
+                  }
+                ]
+              }
+            ],
+            "decoderInputs": {
+              "fpn_hidden_state_0": "gpu-buffer",
+              "fpn_hidden_state_1": "gpu-buffer",
+              "fpn_hidden_state_2": "gpu-buffer",
+              "text_features": "gpu-buffer"
+            },
+            "externalAfterForward": [
+              {
+                "name": "fpn_hidden_state_0",
+                "initialLocation": "gpu-buffer",
+                "bytes": 84934656,
+                "location": "gpu-buffer",
+                "disposals": []
+              },
+              {
+                "name": "fpn_hidden_state_1",
+                "initialLocation": "gpu-buffer",
+                "bytes": 21233664,
+                "location": "gpu-buffer",
+                "disposals": []
+              },
+              {
+                "name": "fpn_hidden_state_2",
+                "initialLocation": "gpu-buffer",
+                "bytes": 5308416,
+                "location": "gpu-buffer",
+                "disposals": []
+              },
+              {
+                "name": "text_features",
+                "initialLocation": "gpu-buffer",
+                "bytes": 32768,
+                "location": "gpu-buffer",
+                "disposals": []
+              }
+            ],
+            "result": {
+              "masksSha256": [
+                "ca8da0df749cc38496aea149c9000d7bf73bf03e1c1b7fa9568ac9674588c2e6",
+                "5f925d625713184270433fe4876576c57495e086ee29581d809ec7bb7f468ce4"
+              ],
+              "boxes": [
+                [
+                  346.3410949707031,
+                  26.226497650146484,
+                  639.6716918945312,
+                  371.1898193359375
+                ],
+                [
+                  12.959775924682617,
+                  55.423580169677734,
+                  315.3646240234375,
+                  473.833251953125
+                ]
+              ],
+              "scores": [
+                0.9584393501281738,
+                0.9699837565422058
+              ]
+            },
+            "parity": {
+              "maskHashesExact": true,
+              "maximumBoxDeltaPx": 0,
+              "maximumScoreDelta": 0
+            }
+          },
+          {
+            "name": "caller text cache decoder error",
+            "failure": "decoder",
+            "calls": [
+              "vision_encoder",
+              "prompt_decoder"
+            ],
+            "internalFeatures": [
+              {
+                "name": "fpn_hidden_state_0",
+                "initialLocation": "gpu-buffer",
+                "bytes": 84934656,
+                "location": "none",
+                "disposals": [
+                  {
+                    "before": "gpu-buffer",
+                    "after": "none"
+                  }
+                ]
+              },
+              {
+                "name": "fpn_hidden_state_1",
+                "initialLocation": "gpu-buffer",
+                "bytes": 21233664,
+                "location": "none",
+                "disposals": [
+                  {
+                    "before": "gpu-buffer",
+                    "after": "none"
+                  }
+                ]
+              },
+              {
+                "name": "fpn_hidden_state_2",
+                "initialLocation": "gpu-buffer",
+                "bytes": 5308416,
+                "location": "none",
+                "disposals": [
+                  {
+                    "before": "gpu-buffer",
+                    "after": "none"
+                  }
+                ]
+              }
+            ],
+            "decoderInputs": {
+              "fpn_hidden_state_0": "gpu-buffer",
+              "fpn_hidden_state_1": "gpu-buffer",
+              "fpn_hidden_state_2": "gpu-buffer",
+              "text_features": "gpu-buffer"
+            },
+            "externalAfterForward": [
+              {
+                "name": "fpn_hidden_state_0",
+                "initialLocation": "gpu-buffer",
+                "bytes": 84934656,
+                "location": "gpu-buffer",
+                "disposals": []
+              },
+              {
+                "name": "fpn_hidden_state_1",
+                "initialLocation": "gpu-buffer",
+                "bytes": 21233664,
+                "location": "gpu-buffer",
+                "disposals": []
+              },
+              {
+                "name": "fpn_hidden_state_2",
+                "initialLocation": "gpu-buffer",
+                "bytes": 5308416,
+                "location": "gpu-buffer",
+                "disposals": []
+              },
+              {
+                "name": "text_features",
+                "initialLocation": "gpu-buffer",
+                "bytes": 32768,
+                "location": "gpu-buffer",
+                "disposals": []
+              }
+            ],
+            "error": "Error: failed to call OrtRun(). ERROR_CODE: 2, ERROR_MESSAGE: Got invalid dimensions for input: attention_mask for the following indices\n index: 1 Got: 31 Expected: 32\n Please fix either the inputs/outputs or the model."
+          },
+          {
+            "name": "caller text cache replay after error",
+            "calls": [
+              "vision_encoder",
+              "prompt_decoder"
+            ],
+            "internalFeatures": [
+              {
+                "name": "fpn_hidden_state_0",
+                "initialLocation": "gpu-buffer",
+                "bytes": 84934656,
+                "location": "none",
+                "disposals": [
+                  {
+                    "before": "gpu-buffer",
+                    "after": "none"
+                  }
+                ]
+              },
+              {
+                "name": "fpn_hidden_state_1",
+                "initialLocation": "gpu-buffer",
+                "bytes": 21233664,
+                "location": "none",
+                "disposals": [
+                  {
+                    "before": "gpu-buffer",
+                    "after": "none"
+                  }
+                ]
+              },
+              {
+                "name": "fpn_hidden_state_2",
+                "initialLocation": "gpu-buffer",
+                "bytes": 5308416,
+                "location": "none",
+                "disposals": [
+                  {
+                    "before": "gpu-buffer",
+                    "after": "none"
+                  }
+                ]
+              }
+            ],
+            "decoderInputs": {
+              "fpn_hidden_state_0": "gpu-buffer",
+              "fpn_hidden_state_1": "gpu-buffer",
+              "fpn_hidden_state_2": "gpu-buffer",
+              "text_features": "gpu-buffer"
+            },
+            "externalAfterForward": [
+              {
+                "name": "fpn_hidden_state_0",
+                "initialLocation": "gpu-buffer",
+                "bytes": 84934656,
+                "location": "gpu-buffer",
+                "disposals": []
+              },
+              {
+                "name": "fpn_hidden_state_1",
+                "initialLocation": "gpu-buffer",
+                "bytes": 21233664,
+                "location": "gpu-buffer",
+                "disposals": []
+              },
+              {
+                "name": "fpn_hidden_state_2",
+                "initialLocation": "gpu-buffer",
+                "bytes": 5308416,
+                "location": "gpu-buffer",
+                "disposals": []
+              },
+              {
+                "name": "text_features",
+                "initialLocation": "gpu-buffer",
+                "bytes": 32768,
+                "location": "gpu-buffer",
+                "disposals": []
+              }
+            ],
+            "result": {
+              "masksSha256": [
+                "ca8da0df749cc38496aea149c9000d7bf73bf03e1c1b7fa9568ac9674588c2e6",
+                "5f925d625713184270433fe4876576c57495e086ee29581d809ec7bb7f468ce4"
+              ],
+              "boxes": [
+                [
+                  346.34100341796875,
+                  26.22645378112793,
+                  639.6716918945312,
+                  371.1897888183594
+                ],
+                [
+                  12.959480285644531,
+                  55.423580169677734,
+                  315.3647155761719,
+                  473.8333435058594
+                ]
+              ],
+              "scores": [
+                0.9584369659423828,
+                0.9699801802635193
+              ]
+            },
+            "parity": {
+              "maskHashesExact": true,
+              "maximumBoxDeltaPx": 0.0002956390380859375,
+              "maximumScoreDelta": 0.0000035762786865234375
+            }
+          },
+          {
+            "name": "both caller caches success",
+            "calls": [
+              "prompt_decoder"
+            ],
+            "internalFeatures": [],
+            "decoderInputs": {
+              "fpn_hidden_state_0": "gpu-buffer",
+              "fpn_hidden_state_1": "gpu-buffer",
+              "fpn_hidden_state_2": "gpu-buffer",
+              "text_features": "gpu-buffer"
+            },
+            "externalAfterForward": [
+              {
+                "name": "fpn_hidden_state_0",
+                "initialLocation": "gpu-buffer",
+                "bytes": 84934656,
+                "location": "gpu-buffer",
+                "disposals": []
+              },
+              {
+                "name": "fpn_hidden_state_1",
+                "initialLocation": "gpu-buffer",
+                "bytes": 21233664,
+                "location": "gpu-buffer",
+                "disposals": []
+              },
+              {
+                "name": "fpn_hidden_state_2",
+                "initialLocation": "gpu-buffer",
+                "bytes": 5308416,
+                "location": "gpu-buffer",
+                "disposals": []
+              },
+              {
+                "name": "text_features",
+                "initialLocation": "gpu-buffer",
+                "bytes": 32768,
+                "location": "gpu-buffer",
+                "disposals": []
+              }
+            ],
+            "result": {
+              "masksSha256": [
+                "ca8da0df749cc38496aea149c9000d7bf73bf03e1c1b7fa9568ac9674588c2e6",
+                "5f925d625713184270433fe4876576c57495e086ee29581d809ec7bb7f468ce4"
+              ],
+              "boxes": [
+                [
+                  346.3410949707031,
+                  26.226497650146484,
+                  639.6716918945312,
+                  371.1898193359375
+                ],
+                [
+                  12.959775924682617,
+                  55.423580169677734,
+                  315.3646240234375,
+                  473.833251953125
+                ]
+              ],
+              "scores": [
+                0.9584393501281738,
+                0.9699837565422058
+              ]
+            },
+            "parity": {
+              "maskHashesExact": true,
+              "maximumBoxDeltaPx": 0,
+              "maximumScoreDelta": 0
+            }
+          },
+          {
+            "name": "fresh native decoder error",
+            "failure": "decoder",
+            "calls": [
+              "vision_encoder",
+              "text_encoder",
+              "prompt_decoder"
+            ],
+            "internalFeatures": [
+              {
+                "name": "fpn_hidden_state_0",
+                "initialLocation": "gpu-buffer",
+                "bytes": 84934656,
+                "location": "none",
+                "disposals": [
+                  {
+                    "before": "gpu-buffer",
+                    "after": "none"
+                  }
+                ]
+              },
+              {
+                "name": "fpn_hidden_state_1",
+                "initialLocation": "gpu-buffer",
+                "bytes": 21233664,
+                "location": "none",
+                "disposals": [
+                  {
+                    "before": "gpu-buffer",
+                    "after": "none"
+                  }
+                ]
+              },
+              {
+                "name": "fpn_hidden_state_2",
+                "initialLocation": "gpu-buffer",
+                "bytes": 5308416,
+                "location": "none",
+                "disposals": [
+                  {
+                    "before": "gpu-buffer",
+                    "after": "none"
+                  }
+                ]
+              },
+              {
+                "name": "text_features",
+                "initialLocation": "gpu-buffer",
+                "bytes": 32768,
+                "location": "none",
+                "disposals": [
+                  {
+                    "before": "gpu-buffer",
+                    "after": "none"
+                  }
+                ]
+              }
+            ],
+            "decoderInputs": {
+              "fpn_hidden_state_0": "gpu-buffer",
+              "fpn_hidden_state_1": "gpu-buffer",
+              "fpn_hidden_state_2": "gpu-buffer",
+              "text_features": "gpu-buffer"
+            },
+            "externalAfterForward": [
+              {
+                "name": "fpn_hidden_state_0",
+                "initialLocation": "gpu-buffer",
+                "bytes": 84934656,
+                "location": "gpu-buffer",
+                "disposals": []
+              },
+              {
+                "name": "fpn_hidden_state_1",
+                "initialLocation": "gpu-buffer",
+                "bytes": 21233664,
+                "location": "gpu-buffer",
+                "disposals": []
+              },
+              {
+                "name": "fpn_hidden_state_2",
+                "initialLocation": "gpu-buffer",
+                "bytes": 5308416,
+                "location": "gpu-buffer",
+                "disposals": []
+              },
+              {
+                "name": "text_features",
+                "initialLocation": "gpu-buffer",
+                "bytes": 32768,
+                "location": "gpu-buffer",
+                "disposals": []
+              }
+            ],
+            "error": "Error: failed to call OrtRun(). ERROR_CODE: 2, ERROR_MESSAGE: Got invalid dimensions for input: attention_mask for the following indices\n index: 1 Got: 31 Expected: 32\n Please fix either the inputs/outputs or the model."
+          }
+        ],
+        "externalBeforeCallerDispose": [
+          {
+            "name": "fpn_hidden_state_0",
+            "initialLocation": "gpu-buffer",
+            "bytes": 84934656,
+            "location": "gpu-buffer",
+            "disposals": []
+          },
+          {
+            "name": "fpn_hidden_state_1",
+            "initialLocation": "gpu-buffer",
+            "bytes": 21233664,
+            "location": "gpu-buffer",
+            "disposals": []
+          },
+          {
+            "name": "fpn_hidden_state_2",
+            "initialLocation": "gpu-buffer",
+            "bytes": 5308416,
+            "location": "gpu-buffer",
+            "disposals": []
+          },
+          {
+            "name": "text_features",
+            "initialLocation": "gpu-buffer",
+            "bytes": 32768,
+            "location": "gpu-buffer",
+            "disposals": []
+          }
+        ],
+        "externalAfterCallerDispose": [
+          {
+            "name": "fpn_hidden_state_0",
+            "initialLocation": "gpu-buffer",
+            "bytes": 84934656,
+            "location": "none",
+            "disposals": [
+              {
+                "before": "gpu-buffer",
+                "after": "none"
+              }
+            ]
+          },
+          {
+            "name": "fpn_hidden_state_1",
+            "initialLocation": "gpu-buffer",
+            "bytes": 21233664,
+            "location": "none",
+            "disposals": [
+              {
+                "before": "gpu-buffer",
+                "after": "none"
+              }
+            ]
+          },
+          {
+            "name": "fpn_hidden_state_2",
+            "initialLocation": "gpu-buffer",
+            "bytes": 5308416,
+            "location": "none",
+            "disposals": [
+              {
+                "before": "gpu-buffer",
+                "after": "none"
+              }
+            ]
+          },
+          {
+            "name": "text_features",
+            "initialLocation": "gpu-buffer",
+            "bytes": 32768,
+            "location": "none",
+            "disposals": [
+              {
+                "before": "gpu-buffer",
+                "after": "none"
+              }
+            ]
+          }
+        ]
+      },
+      "profileRemoved": true,
+      "allTrackedChromiumProcessesExited": true
+    }
+  ]
+}
